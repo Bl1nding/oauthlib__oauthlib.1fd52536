@@ -70,9 +70,6 @@ def prepare_grant_uri(uri, client_id, response_type, redirect_uri=None,
     if not is_secure_transport(uri):
         raise InsecureTransportError()
 
-    params = [(('response_type', response_type)),
-              (('client_id', client_id))]
-
     if redirect_uri:
         params.append(('redirect_uri', redirect_uri))
     if scope:
