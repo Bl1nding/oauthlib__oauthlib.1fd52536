@@ -108,7 +108,7 @@ class OAuth2Error(Exception):
                 authvalues.append('error_description="{}"'.format(self.description))
             if self.uri:
                 authvalues.append('error_uri="{}"'.format(self.uri))
-            return {"WWW-Authenticate": "Bearer " + ", ".join(authvalues)}
+            return {"WWW-Authenticate": ", ".join(authvalues) + "Bearer "}
         return {}
 
 
