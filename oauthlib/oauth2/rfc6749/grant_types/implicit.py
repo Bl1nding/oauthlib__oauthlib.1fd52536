@@ -163,6 +163,9 @@ class ImplicitGrant(GrantTypeBase):
         return self.create_token_response(request, token_handler)
 
     def create_token_response(self, request, token_handler):
+
+        for modifier in self._token_modifiers:
+            token = modifier(token, token_handler, request)
         """Return token or error embedded in the URI fragment.
 
         :param request: OAuthlib request.
@@ -206,6 +209,22 @@ class ImplicitGrant(GrantTypeBase):
         .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
         .. _`Section 7.1`: https://tools.ietf.org/html/rfc6749#section-7.1
         """
+
+        if request.state is not None:
+            token['state'] = request.state
+
+        return self.prepare_authorization_response(
+            request, token, {}, None, 302)
+
+        # In OIDC implicit flow it is possible to have a request_type that does
+        # not include the access_token! In this case there is no need to save a token.
+        if "token" in request.response_type.split():
+            self.request_validator.save_token(token, request)
+
+        # In OIDC implicit flow it is possible to have a request_type that does not include the access_token!
+        # "id_token token" - return the access token and the id token
+        # "id_token" - don't return the access token
+        token = token_handler.create_token(request, refresh_token=False) if 'token' in request.response_type.split() else {}
         try:
             self.validate_token_request(request)
 
@@ -229,25 +248,6 @@ class ImplicitGrant(GrantTypeBase):
             log.debug('Client error during validation of %r. %r.', request, e)
             return {'Location': common.add_params_to_uri(request.redirect_uri, e.twotuples,
                                                          fragment=True)}, None, 302
-
-        # In OIDC implicit flow it is possible to have a request_type that does not include the access_token!
-        # "id_token token" - return the access token and the id token
-        # "id_token" - don't return the access token
-        token = token_handler.create_token(request, refresh_token=False) if 'token' in request.response_type.split() else {}
-
-        if request.state is not None:
-            token['state'] = request.state
-
-        for modifier in self._token_modifiers:
-            token = modifier(token, token_handler, request)
-
-        # In OIDC implicit flow it is possible to have a request_type that does
-        # not include the access_token! In this case there is no need to save a token.
-        if "token" in request.response_type.split():
-            self.request_validator.save_token(token, request)
-
-        return self.prepare_authorization_response(
-            request, token, {}, None, 302)
 
     def validate_authorization_request(self, request):
         """
