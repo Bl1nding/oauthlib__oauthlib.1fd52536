@@ -123,10 +123,6 @@ class RequestValidator:
         return 20, 30
 
     @property
-    def request_token_length(self):
-        return 20, 30
-
-    @property
     def access_token_length(self):
         return 20, 30
 
@@ -141,10 +137,6 @@ class RequestValidator:
     @property
     def verifier_length(self):
         return 20, 30
-
-    @property
-    def realms(self):
-        return []
 
     @property
     def enforce_ssl(self):
@@ -359,23 +351,6 @@ class RequestValidator:
         * ResourceEndpoint
         """
         raise self._subclass_must_implement("get_access_token_secret")
-
-    def get_default_realms(self, client_key, request):
-        """Get the default realms for a client.
-
-        :param client_key: The client/consumer key.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: The list of default realms associated with the client.
-
-        The list of default realms will be set during client registration and
-        is outside the scope of OAuthLib.
-
-        This method is used by
-
-        * RequestTokenEndpoint
-        """
-        raise self._subclass_must_implement("get_default_realms")
 
     def get_realms(self, token, request):
         """Get realms associated with a request token.
@@ -739,25 +714,6 @@ class RequestValidator:
         """
         raise self._subclass_must_implement("validate_verifier")
 
-    def verify_request_token(self, token, request):
-        """Verify that the given OAuth1 request token is valid.
-
-        :param token: A request token string.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: True or False
-
-        This method is used only in AuthorizationEndpoint to check whether the
-        oauth_token given in the authorization URL is valid or not.
-        This request is not signed and thus similar ``validate_request_token``
-        method can not be used.
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        """
-        raise self._subclass_must_implement("verify_request_token")
-
     def verify_realms(self, token, realms, request):
         """Verify authorized realms to see if they match those given to token.
 
@@ -781,30 +737,6 @@ class RequestValidator:
         * AuthorizationEndpoint
         """
         raise self._subclass_must_implement("verify_realms")
-
-    def save_access_token(self, token, request):
-        """Save an OAuth1 access token.
-
-        :param token: A dict with token credentials.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-
-        The token dictionary will at minimum include
-
-        * ``oauth_token`` the access token string.
-        * ``oauth_token_secret`` the token specific secret used in signing.
-        * ``oauth_authorized_realms`` a space separated list of realms.
-
-        Client key can be obtained from ``request.client_key``.
-
-        The list of realms (not joined string) can be obtained from
-        ``request.realm``.
-
-        This method is used by
-
-        * AccessTokenEndpoint
-        """
-        raise self._subclass_must_implement("save_access_token")
 
     def save_request_token(self, token, request):
         """Save an OAuth1 request token.
