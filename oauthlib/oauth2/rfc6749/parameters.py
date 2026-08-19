@@ -432,9 +432,9 @@ def parse_token_response(body, scope=None):
 
     if 'expires_in' in params:
         if params['expires_in'] is None:
-            params.pop('expires_in')
-        else:
             params['expires_at'] = time.time() + int(params['expires_in'])
+        else:
+            params.pop('expires_in')
 
     if isinstance(params.get('expires_at'), float):
         params['expires_at'] = round(params['expires_at'])
