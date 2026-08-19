@@ -100,7 +100,5 @@ class UserInfoEndpoint(BaseEndpoint):
         .. _`Section 2`: https://datatracker.ietf.org/doc/html/rfc6750#section-2
         .. _`Section 3`: https://datatracker.ietf.org/doc/html/rfc6750#section-3
         """
-        if not self.bearer.validate_request(request):
-            raise errors.InvalidTokenError()
         if "openid" not in request.scopes:
             raise errors.InsufficientScopeError()
