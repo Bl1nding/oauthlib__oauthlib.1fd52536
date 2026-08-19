@@ -60,13 +60,6 @@ class IntrospectEndpoint(BaseEndpoint):
             'Pragma': 'no-cache',
         }
         request = Request(uri, http_method, body, headers)
-        try:
-            self.validate_introspect_request(request)
-            log.debug('Token introspect valid for %r.', request)
-        except OAuth2Error as e:
-            log.debug('Client error during validation of %r. %r.', request, e)
-            resp_headers.update(e.headers)
-            return resp_headers, e.json, e.status_code
 
         claims = self.request_validator.introspect_token(
             request.token,
