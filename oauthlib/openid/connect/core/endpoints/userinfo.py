@@ -20,10 +20,6 @@ log = logging.getLogger(__name__)
 class UserInfoEndpoint(BaseEndpoint):
     """Authorizes access to userinfo resource.
     """
-    def __init__(self, request_validator):
-        self.bearer = BearerToken(request_validator, None, None, None)
-        self.request_validator = request_validator
-        BaseEndpoint.__init__(self)
 
     @catch_errors_and_unavailability
     def create_userinfo_response(self, uri, http_method='GET', body=None, headers=None):
