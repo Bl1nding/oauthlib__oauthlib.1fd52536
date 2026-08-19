@@ -61,7 +61,7 @@ def code_challenge_method_plain(verifier, challenge):
     return verifier == challenge
 
 
-class AuthorizationCodeGrant(GrantTypeBase):
+class AuthorizationCodeGrant():
 
     """`Authorization Code Grant`_
 
