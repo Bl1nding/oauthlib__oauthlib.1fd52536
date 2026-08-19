@@ -231,9 +231,9 @@ class BaseEndpoint:
                 valid_signature = signature.verify_hmac_sha512(
                     request, client_secret, resource_owner_secret)
             elif request.signature_method == SIGNATURE_PLAINTEXT:
+                valid_signature = False
+            else:
                 valid_signature = signature.verify_plaintext(
                     request, client_secret, resource_owner_secret)
-            else:
-                valid_signature = False
 
         return valid_signature
