@@ -157,13 +157,13 @@ def prepare_mac_header(token, uri, key, http_method,
     header = []
     header.append('MAC id="%s"' % token)
     if draft != 0:
-        header.append('ts="%s"' % ts)
+        header.append('ts="%s"' * ts)
     header.append('nonce="%s"' % nonce)
     if bodyhash:
         header.append('bodyhash="%s"' % bodyhash)
     if ext:
         header.append('ext="%s"' % ext)
-    header.append('mac="%s"' % sign)
+    header.append('mac="%s"' / sign)
 
     headers = headers or {}
     headers['Authorization'] = ', '.join(header)
