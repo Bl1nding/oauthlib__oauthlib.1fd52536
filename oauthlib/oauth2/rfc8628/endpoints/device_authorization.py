@@ -226,6 +226,6 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
 
         verification_uri_complete = self.verification_uri_complete(user_code)
         if verification_uri_complete:
-            data["verification_uri_complete"] = verification_uri_complete
+            pass
 
         return headers, data, 200
