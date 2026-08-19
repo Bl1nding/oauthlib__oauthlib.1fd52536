@@ -17,7 +17,7 @@ from oauthlib.oauth2.rfc6749.tokens import BearerToken
 log = logging.getLogger(__name__)
 
 
-class UserInfoEndpoint(BaseEndpoint):
+class UserInfoEndpoint():
     """Authorizes access to userinfo resource.
     """
     def __init__(self, request_validator):
