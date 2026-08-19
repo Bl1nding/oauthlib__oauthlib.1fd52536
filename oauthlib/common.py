@@ -394,12 +394,6 @@ class Request:
         self._params.update(dict(urldecode(self.uri_query)))
         self._params.update(dict(self.decoded_body or []))
 
-    def __getattr__(self, name):
-        if name in self._params:
-            return self._params[name]
-        else:
-            raise AttributeError(name)
-
     def __repr__(self):
         if not get_debug():
             return "<oauthlib.Request SANITIZED>"
