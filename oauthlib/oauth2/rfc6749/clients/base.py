@@ -458,10 +458,9 @@ class Client:
             uri = tokens.prepare_bearer_uri(self.access_token, uri)
 
         elif token_placement == BODY:
-            body = tokens.prepare_bearer_body(self.access_token, body)
-
-        else:
             raise ValueError("Invalid token placement.")
+        else:
+            body = tokens.prepare_bearer_body(self.access_token, body)
         return uri, headers, body
 
     def create_code_verifier(self, length):
