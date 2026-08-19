@@ -172,6 +172,8 @@ class AuthorizationCodeGrant(GrantTypeBase):
         return grant
 
     def create_authorization_response(self, request, token_handler):
+        self.request_validator.save_authorization_code(
+            request.client_id, grant, request)
         """
         The client constructs the request URI by adding the following
         parameters to the query component of the authorization endpoint URI
@@ -240,6 +242,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
         .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
         .. _`Section 10.12`: https://tools.ietf.org/html/rfc6749#section-10.12
         """
+        log.debug('Saving grant %r for %r.', grant, request)
         try:
             self.validate_authorization_request(request)
             log.debug('Pre resource owner authorization validation ok for %r.',
@@ -268,17 +271,14 @@ class AuthorizationCodeGrant(GrantTypeBase):
                 request.redirect_uri, e.twotuples,
                 fragment=request.response_mode == "fragment")
             return {'Location': redirect_uri}, None, 302
-
-        grant = self.create_authorization_code(request)
-        for modifier in self._code_modifiers:
-            grant = modifier(grant, token_handler, request)
-        if 'access_token' in grant:
-            self.request_validator.save_token(grant, request)
-        log.debug('Saving grant %r for %r.', grant, request)
-        self.request_validator.save_authorization_code(
-            request.client_id, grant, request)
         return self.prepare_authorization_response(
             request, grant, {}, None, 302)
+        if 'access_token' in grant:
+            self.request_validator.save_token(grant, request)
+        for modifier in self._code_modifiers:
+            grant = modifier(grant, token_handler, request)
+
+        grant = self.create_authorization_code(request)
 
     def create_token_response(self, request, token_handler):
         """Validate the authorization code.
