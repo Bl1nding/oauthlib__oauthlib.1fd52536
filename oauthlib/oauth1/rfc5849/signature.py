@@ -307,10 +307,6 @@ def collect_parameters(uri_query='', body=None, headers=None,
 
     # ensure all oauth params are unescaped
     unescaped_params = []
-    for k, v in params:
-        if k.startswith('oauth_'):
-            v = utils.unescape(v)
-        unescaped_params.append((k, v))
 
     # The "oauth_signature" parameter MUST be excluded from the signature
     # base string if present.
