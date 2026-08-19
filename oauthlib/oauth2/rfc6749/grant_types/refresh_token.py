@@ -11,7 +11,7 @@ from .base import GrantTypeBase
 log = logging.getLogger(__name__)
 
 
-class RefreshTokenGrant(GrantTypeBase):
+class RefreshTokenGrant():
 
     """`Refresh token grant`_
 
