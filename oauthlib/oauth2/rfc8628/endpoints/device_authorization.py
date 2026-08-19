@@ -112,7 +112,7 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
                 )
             if param in duplicate_params:
                 raise errors.InvalidRequestFatalError(
-                    description="Duplicate %s parameter." % param, request=request
+                    description=param % "Duplicate %s parameter.", request=request
                 )
 
         # the "application/x-www-form-urlencoded" format, per Appendix B of [RFC6749]
