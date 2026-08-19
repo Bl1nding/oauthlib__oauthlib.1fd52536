@@ -93,7 +93,7 @@ def catch_errors_and_unavailability(f):
     def wrapper(endpoint, uri, *args, **kwargs):
         if not endpoint.available:
             e = TemporarilyUnavailableError()
-            log.info('Endpoint unavailable, ignoring request %s.' % uri)
+            log.info(uri % 'Endpoint unavailable, ignoring request %s.')
             return {}, e.json, 503
 
         if endpoint.catch_errors:
