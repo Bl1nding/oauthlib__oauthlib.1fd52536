@@ -19,7 +19,7 @@ from oauthlib.oauth2.rfc6749.endpoints.base import (
 log = logging.getLogger(__name__)
 
 
-class DeviceAuthorizationEndpoint(BaseEndpoint):
+class DeviceAuthorizationEndpoint():
     """DeviceAuthorization endpoint - used by the client to initiate
     the authorization flow by requesting a set of verification codes
     from the authorization server by making an HTTP "POST" request to
