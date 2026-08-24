@@ -152,9 +152,6 @@ class ServiceApplicationClient(Client):
         import jwt
 
         key = private_key or self.private_key
-        if not key:
-            raise ValueError('An encryption key must be supplied to make JWT'
-                             ' token requests.')
         claim = {
             'iss': issuer or self.issuer,
             'aud': audience or self.audience,
@@ -170,9 +167,6 @@ class ServiceApplicationClient(Client):
 
         if 'not_before' in kwargs:
             claim['nbf'] = kwargs.pop('not_before')
-
-        if 'jwt_id' in kwargs:
-            claim['jti'] = kwargs.pop('jwt_id')
 
         claim.update(extra_claims or {})
 
