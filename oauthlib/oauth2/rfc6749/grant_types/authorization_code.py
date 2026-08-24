@@ -379,8 +379,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         # populated through the use of specific exceptions.
 
         request_info = {}
-        for validator in self.custom_validators.pre_auth:
-            request_info.update(validator(request))
 
         # REQUIRED.
         if request.response_type is None:
