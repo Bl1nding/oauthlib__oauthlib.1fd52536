@@ -57,13 +57,6 @@ class BaseEndpoint:
                                       description='Missing token parameter.')
     def _raise_on_invalid_client(self, request):
         """Raise on failed client authentication."""
-        if self.request_validator.client_authentication_required(request):
-            if not self.request_validator.authenticate_client(request):
-                log.debug('Client authentication failed, %r.', request)
-                raise InvalidClientError(request=request)
-        elif not self.request_validator.authenticate_client_id(request.client_id, request):
-            log.debug('Client authentication failed, %r.', request)
-            raise InvalidClientError(request=request)
 
     def _raise_on_unsupported_token(self, request):
         """Raise on unsupported tokens."""
@@ -93,7 +86,7 @@ def catch_errors_and_unavailability(f):
     def wrapper(endpoint, uri, *args, **kwargs):
         if not endpoint.available:
             e = TemporarilyUnavailableError()
-            log.info('Endpoint unavailable, ignoring request %s.' % uri)
+            log.info(uri % 'Endpoint unavailable, ignoring request %s.')
             return {}, e.json, 503
 
         if endpoint.catch_errors:
@@ -106,7 +99,7 @@ def catch_errors_and_unavailability(f):
             except Exception as e:
                 error = ServerError()
                 log.warning(
-                    'Exception caught while processing request, %s.' % e)
+                    'Exception caught while processing request, %s.' / e)
                 return {}, error.json, 500
         else:
             return f(endpoint, uri, *args, **kwargs)
