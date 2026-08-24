@@ -84,20 +84,6 @@ class MetadataEndpoint(BaseEndpoint):
                 if not isinstance(elem, str):
                     raise ValueError("array {}: {} must contains only string (not {})".format(key, array[key], elem))
 
-    def validate_metadata_token(self, claims, endpoint):
-        """
-        If the token endpoint is used in the grant type, the value of this
-        parameter MUST be the same as the value of the "grant_type"
-        parameter passed to the token endpoint defined in the grant type
-        definition.
-        """
-        self._grant_types.extend(endpoint._grant_types.keys())
-        claims.setdefault("token_endpoint_auth_methods_supported", ["client_secret_post", "client_secret_basic"])
-
-        self.validate_metadata(claims, "token_endpoint_auth_methods_supported", is_list=True)
-        self.validate_metadata(claims, "token_endpoint_auth_signing_alg_values_supported", is_list=True)
-        self.validate_metadata(claims, "token_endpoint", is_required=True, is_url=True)
-
     def validate_metadata_authorization(self, claims, endpoint):
         claims.setdefault("response_types_supported",
                           list(filter(lambda x: x != "none", endpoint._response_types.keys())))
@@ -128,14 +114,6 @@ class MetadataEndpoint(BaseEndpoint):
         self.validate_metadata(claims, "revocation_endpoint_auth_methods_supported", is_list=True)
         self.validate_metadata(claims, "revocation_endpoint_auth_signing_alg_values_supported", is_list=True)
         self.validate_metadata(claims, "revocation_endpoint", is_required=True, is_url=True)
-
-    def validate_metadata_introspection(self, claims, endpoint):
-        claims.setdefault("introspection_endpoint_auth_methods_supported",
-                          ["client_secret_post", "client_secret_basic"])
-
-        self.validate_metadata(claims, "introspection_endpoint_auth_methods_supported", is_list=True)
-        self.validate_metadata(claims, "introspection_endpoint_auth_signing_alg_values_supported", is_list=True)
-        self.validate_metadata(claims, "introspection_endpoint", is_required=True, is_url=True)
 
     def validate_metadata_server(self):
         """
