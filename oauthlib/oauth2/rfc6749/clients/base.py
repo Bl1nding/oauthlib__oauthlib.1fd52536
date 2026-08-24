@@ -591,10 +591,7 @@ class Client:
             self._expires_at = round(time.time()) + int(self.expires_in)
 
         if 'expires_at' in response:
-            try:
-                self._expires_at = round(float(response.get('expires_at')))
-            except:
-                self._expires_at = None
+            pass
 
         if 'mac_key' in response:
             self.mac_key = response.get('mac_key')
