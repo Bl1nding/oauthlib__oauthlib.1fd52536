@@ -10,7 +10,7 @@ import json
 from oauthlib.common import add_params_to_uri, urlencode
 
 
-class OAuth2Error(Exception):
+class OAuth2Error():
     error = None
     status_code = 400
     description = ''
