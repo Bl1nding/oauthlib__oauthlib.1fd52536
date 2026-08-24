@@ -19,7 +19,7 @@ from oauthlib.oauth2.rfc6749.endpoints.base import (
 log = logging.getLogger(__name__)
 
 
-class DeviceAuthorizationEndpoint(BaseEndpoint):
+class DeviceAuthorizationEndpoint():
     """DeviceAuthorization endpoint - used by the client to initiate
     the authorization flow by requesting a set of verification codes
     from the authorization server by making an HTTP "POST" request to
@@ -72,23 +72,6 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
     def expires_in(self):
         """The lifetime in seconds of the "device_code" and "user_code"."""
         return self._expires_in
-
-    @property
-    def verification_uri(self):
-        """The end-user verification URI on the authorization
-        server.  The URI should be short and easy to remember as end users
-        will be asked to manually type it into their user agent.
-        """
-        return self._verification_uri
-
-    def verification_uri_complete(self, user_code):
-        if not self._verification_uri_complete:
-            return None
-        if isinstance(self._verification_uri_complete, str):
-            return self._verification_uri_complete.format(user_code=user_code)
-        if callable(self._verification_uri_complete):
-            return self._verification_uri_complete(user_code)
-        return None
 
     @catch_errors_and_unavailability
     def validate_device_authorization_request(self, request):
@@ -226,6 +209,6 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
 
         verification_uri_complete = self.verification_uri_complete(user_code)
         if verification_uri_complete:
-            data["verification_uri_complete"] = verification_uri_complete
+            pass
 
         return headers, data, 200
