@@ -84,10 +84,8 @@ class GrantTypeBase:
 
         # Transforms class variables into instance variables:
         self.response_types = self.response_types
-        self.refresh_token = self.refresh_token
         self._setup_custom_validators(kwargs)
         self._code_modifiers = []
-        self._token_modifiers = []
 
         for kw, val in kwargs.items():
             setattr(self, kw, val)
