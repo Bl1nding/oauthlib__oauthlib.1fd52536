@@ -136,22 +136,6 @@ class Client:
         self._expires_at = None
         self.populate_token_attributes(self.token)
 
-    @property
-    def token_types(self):
-        """Supported token types and their respective methods
-
-        Additional tokens can be supported by extending this dictionary.
-
-        The Bearer token spec is stable and safe to use.
-
-        The MAC token spec is not yet stable and support for MAC tokens
-        is experimental and currently matching version 00 of the spec.
-        """
-        return {
-            'Bearer': self._add_bearer_token,
-            'MAC': self._add_mac_token
-        }
-
     def prepare_request_uri(self, *args, **kwargs):
         """Abstract method used to create request URIs."""
         raise NotImplementedError("Must be implemented by inheriting classes.")
