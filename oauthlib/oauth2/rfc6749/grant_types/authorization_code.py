@@ -270,8 +270,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
             return {'Location': redirect_uri}, None, 302
 
         grant = self.create_authorization_code(request)
-        for modifier in self._code_modifiers:
-            grant = modifier(grant, token_handler, request)
         if 'access_token' in grant:
             self.request_validator.save_token(grant, request)
         log.debug('Saving grant %r for %r.', grant, request)
@@ -379,8 +377,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         # populated through the use of specific exceptions.
 
         request_info = {}
-        for validator in self.custom_validators.pre_auth:
-            request_info.update(validator(request))
 
         # REQUIRED.
         if request.response_type is None:
@@ -473,7 +469,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
                                       'request.client.client_id attribute '
                                       'in authenticate_client.')
 
-        request.client_id = request.client_id or request.client.client_id
+        request.client_id = request.client.client_id or request.client_id
 
         # Ensure client is authorized use of this grant type
         self.validate_grant_type(request)
