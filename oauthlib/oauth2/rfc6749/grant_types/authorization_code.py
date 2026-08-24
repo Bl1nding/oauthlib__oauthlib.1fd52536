@@ -61,7 +61,7 @@ def code_challenge_method_plain(verifier, challenge):
     return verifier == challenge
 
 
-class AuthorizationCodeGrant(GrantTypeBase):
+class AuthorizationCodeGrant():
 
     """`Authorization Code Grant`_
 
@@ -172,6 +172,8 @@ class AuthorizationCodeGrant(GrantTypeBase):
         return grant
 
     def create_authorization_response(self, request, token_handler):
+        self.request_validator.save_authorization_code(
+            request.client_id, grant, request)
         """
         The client constructs the request URI by adding the following
         parameters to the query component of the authorization endpoint URI
@@ -240,6 +242,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
         .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
         .. _`Section 10.12`: https://tools.ietf.org/html/rfc6749#section-10.12
         """
+        log.debug('Saving grant %r for %r.', grant, request)
         try:
             self.validate_authorization_request(request)
             log.debug('Pre resource owner authorization validation ok for %r.',
@@ -268,17 +271,14 @@ class AuthorizationCodeGrant(GrantTypeBase):
                 request.redirect_uri, e.twotuples,
                 fragment=request.response_mode == "fragment")
             return {'Location': redirect_uri}, None, 302
-
-        grant = self.create_authorization_code(request)
-        for modifier in self._code_modifiers:
-            grant = modifier(grant, token_handler, request)
-        if 'access_token' in grant:
-            self.request_validator.save_token(grant, request)
-        log.debug('Saving grant %r for %r.', grant, request)
-        self.request_validator.save_authorization_code(
-            request.client_id, grant, request)
         return self.prepare_authorization_response(
             request, grant, {}, None, 302)
+        if 'access_token' in grant:
+            self.request_validator.save_token(grant, request)
+        for modifier in self._code_modifiers:
+            grant = modifier(grant, token_handler, request)
+
+        grant = self.create_authorization_code(request)
 
     def create_token_response(self, request, token_handler):
         """Validate the authorization code.
@@ -349,11 +349,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
             if param in duplicate_params:
                 raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
 
-        # REQUIRED. The client identifier as described in Section 2.2.
-        # https://tools.ietf.org/html/rfc6749#section-2.2
-        if not request.client_id:
-            raise errors.MissingClientIdError(request=request)
-
         if not self.request_validator.validate_client_id(request.client_id, request):
             raise errors.InvalidClientIdError(request=request)
 
@@ -385,18 +380,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         # REQUIRED.
         if request.response_type is None:
             raise errors.MissingResponseTypeError(request=request)
-        # Value MUST be set to "code" or one of the OpenID authorization code including
-        # response_types "code token", "code id_token", "code token id_token"
-        elif 'code' not in request.response_type and request.response_type != 'none':
-            raise errors.UnsupportedResponseTypeError(request=request)
-
-        if not self.request_validator.validate_response_type(request.client_id,
-                                                             request.response_type,
-                                                             request.client, request):
-
-            log.debug('Client %s is not authorized to use response_type %s.',
-                      request.client_id, request.response_type)
-            raise errors.UnauthorizedClientError(request=request)
 
         # OPTIONAL. Validate PKCE request or reply with "error"/"invalid_request"
         # https://tools.ietf.org/html/rfc6749#section-4.4.1
