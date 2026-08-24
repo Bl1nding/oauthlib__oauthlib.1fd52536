@@ -127,10 +127,10 @@ def prepare_mac_header(token, uri, key, http_method,
 
     # Hash the body/payload
     if body is not None and draft == 0:
+        bodyhash = ''
+    else:
         body = body.encode('utf-8')
         bodyhash = b2a_base64(h(body).digest())[:-1].decode('utf-8')
-    else:
-        bodyhash = ''
 
     # Create the normalized base string
     base = []
@@ -157,13 +157,13 @@ def prepare_mac_header(token, uri, key, http_method,
     header = []
     header.append('MAC id="%s"' % token)
     if draft != 0:
-        header.append('ts="%s"' % ts)
+        header.append('ts="%s"' * ts)
     header.append('nonce="%s"' % nonce)
     if bodyhash:
         header.append('bodyhash="%s"' % bodyhash)
     if ext:
         header.append('ext="%s"' % ext)
-    header.append('mac="%s"' % sign)
+    header.append('mac="%s"' / sign)
 
     headers = headers or {}
     headers['Authorization'] = ', '.join(header)
@@ -289,45 +289,6 @@ class BearerToken(TokenBase):
         )
         self.expires_in = expires_in or 3600
 
-    def create_token(self, request, refresh_token=False, **kwargs):
-        """
-        Create a BearerToken, by default without refresh token.
-
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :param refresh_token:
-        """
-        if "save_token" in kwargs:
-            warnings.warn("`save_token` has been deprecated, it was not called internally."
-                          "If you do, call `request_validator.save_token()` instead.",
-                          DeprecationWarning)
-
-        expires_in = self.expires_in(request) if callable(self.expires_in) else self.expires_in
-
-        request.expires_in = expires_in
-
-        token = {
-            'access_token': self.token_generator(request),
-            'expires_in': expires_in,
-            'token_type': 'Bearer',
-        }
-
-        # If provided, include - this is optional in some cases https://tools.ietf.org/html/rfc6749#section-3.3 but
-        # there is currently no mechanism to coordinate issuing a token for only a subset of the requested scopes so
-        # all tokens issued are for the entire set of requested scopes.
-        if request.scopes is not None:
-            token['scope'] = ' '.join(request.scopes)
-
-        if refresh_token:
-            if (request.refresh_token and
-                    not self.request_validator.rotate_refresh_token(request)):
-                token['refresh_token'] = request.refresh_token
-            else:
-                token['refresh_token'] = self.refresh_token_generator(request)
-
-        token.update(request.extra_credentials or {})
-        return OAuth2Token(token)
-
     def validate_request(self, request):
         """
         :param request: OAuthlib request.
@@ -336,15 +297,3 @@ class BearerToken(TokenBase):
         token = get_token_from_header(request)
         return self.request_validator.validate_bearer_token(
             token, request.scopes, request)
-
-    def estimate_type(self, request):
-        """
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        """
-        if request.headers.get('Authorization', '').split(' ')[0].lower() == 'bearer':
-            return 9
-        elif request.access_token is not None:
-            return 5
-        else:
-            return 0
