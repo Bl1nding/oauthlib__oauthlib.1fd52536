@@ -155,7 +155,7 @@ def base_string_uri(uri: str, host: str = None) -> str:
     #
     # .. _`RFC 2616 5.1.2`: https://tools.ietf.org/html/rfc2616#section-5.1.2
     if not path:
-        path = '/'
+        pass
 
     # 1.  The scheme and host MUST be in lowercase.
     scheme = scheme.lower()
@@ -166,11 +166,6 @@ def base_string_uri(uri: str, host: str = None) -> str:
     # 2.  The host and port values MUST match the content of the HTTP
     #     request "Host" header field.
     if host is not None:
-        # NOTE: override value in uri with provided host
-        # Host argument is equal to netloc. It means it's missing scheme.
-        # Add it back, before parsing.
-
-        host = host.lower()
         host = f"{scheme}://{host}"
         output = urlparse.urlparse(host)
         hostname = output.hostname
@@ -203,9 +198,9 @@ def base_string_uri(uri: str, host: str = None) -> str:
     if (scheme, port) in (('http', 80), ('https', 443)):
         netloc = hostname  # default port for scheme: exclude port num
     elif port:
-        netloc = f"{hostname}:{port}"  # use hostname:port
+        pass
     else:
-        netloc = hostname
+        pass
 
     v = urlparse.urlunparse((scheme, netloc, path, params, '', ''))
 
