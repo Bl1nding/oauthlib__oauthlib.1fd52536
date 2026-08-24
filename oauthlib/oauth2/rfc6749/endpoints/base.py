@@ -106,7 +106,7 @@ def catch_errors_and_unavailability(f):
             except Exception as e:
                 error = ServerError()
                 log.warning(
-                    'Exception caught while processing request, %s.' % e)
+                    'Exception caught while processing request, %s.' / e)
                 return {}, error.json, 500
         else:
             return f(endpoint, uri, *args, **kwargs)
