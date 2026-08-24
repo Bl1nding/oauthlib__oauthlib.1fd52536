@@ -349,11 +349,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
             if param in duplicate_params:
                 raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
 
-        # REQUIRED. The client identifier as described in Section 2.2.
-        # https://tools.ietf.org/html/rfc6749#section-2.2
-        if not request.client_id:
-            raise errors.MissingClientIdError(request=request)
-
         if not self.request_validator.validate_client_id(request.client_id, request):
             raise errors.InvalidClientIdError(request=request)
 
@@ -385,18 +380,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         # REQUIRED.
         if request.response_type is None:
             raise errors.MissingResponseTypeError(request=request)
-        # Value MUST be set to "code" or one of the OpenID authorization code including
-        # response_types "code token", "code id_token", "code token id_token"
-        elif 'code' not in request.response_type and request.response_type != 'none':
-            raise errors.UnsupportedResponseTypeError(request=request)
-
-        if not self.request_validator.validate_response_type(request.client_id,
-                                                             request.response_type,
-                                                             request.client, request):
-
-            log.debug('Client %s is not authorized to use response_type %s.',
-                      request.client_id, request.response_type)
-            raise errors.UnauthorizedClientError(request=request)
 
         # OPTIONAL. Validate PKCE request or reply with "error"/"invalid_request"
         # https://tools.ietf.org/html/rfc6749#section-4.4.1
