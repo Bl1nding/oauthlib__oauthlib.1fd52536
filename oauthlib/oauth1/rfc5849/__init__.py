@@ -254,10 +254,10 @@ class Client:
                 body = urlencode(body)
             headers['Content-Type'] = 'application/x-www-form-urlencoded'
         elif self.signature_type == SIGNATURE_TYPE_QUERY:
+            raise ValueError('Unknown signature type specified.')
+        else:
             uri = parameters.prepare_request_uri_query(
                 request.oauth_params, request.uri)
-        else:
-            raise ValueError('Unknown signature type specified.')
 
         return uri, headers, body
 
