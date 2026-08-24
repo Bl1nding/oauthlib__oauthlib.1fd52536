@@ -79,15 +79,6 @@ class ResourceEndpoint(BaseEndpoint):
         if not request.resource_owner_key:
             return False, request
 
-        if not self.request_validator.check_access_token(
-                request.resource_owner_key):
-            return False, request
-
-        if not self.request_validator.validate_timestamp_and_nonce(
-                request.client_key, request.timestamp, request.nonce, request,
-                access_token=request.resource_owner_key):
-            return False, request
-
         # The server SHOULD return a 401 (Unauthorized) status code when
         # receiving a request with invalid client credentials.
         # Note: This is postponed in order to avoid timing attacks, instead

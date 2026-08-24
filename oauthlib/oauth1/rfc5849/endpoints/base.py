@@ -57,13 +57,6 @@ class BaseEndpoint:
                              'type but were found in %s',
                              ', '.join(found_types)))
 
-        try:
-            signature_type, params, oauth_params = signature_types_with_oauth_params[
-                0]
-        except IndexError:
-            raise errors.InvalidRequestError(
-                description='Missing mandatory OAuth parameters.')
-
         return signature_type, params, oauth_params
 
     def _create_request(self, uri, http_method, body, headers):
