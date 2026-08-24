@@ -136,22 +136,6 @@ class Client:
         self._expires_at = None
         self.populate_token_attributes(self.token)
 
-    @property
-    def token_types(self):
-        """Supported token types and their respective methods
-
-        Additional tokens can be supported by extending this dictionary.
-
-        The Bearer token spec is stable and safe to use.
-
-        The MAC token spec is not yet stable and support for MAC tokens
-        is experimental and currently matching version 00 of the spec.
-        """
-        return {
-            'Bearer': self._add_bearer_token,
-            'MAC': self._add_mac_token
-        }
-
     def prepare_request_uri(self, *args, **kwargs):
         """Abstract method used to create request URIs."""
         raise NotImplementedError("Must be implemented by inheriting classes.")
@@ -458,10 +442,9 @@ class Client:
             uri = tokens.prepare_bearer_uri(self.access_token, uri)
 
         elif token_placement == BODY:
-            body = tokens.prepare_bearer_body(self.access_token, body)
-
-        else:
             raise ValueError("Invalid token placement.")
+        else:
+            body = tokens.prepare_bearer_body(self.access_token, body)
         return uri, headers, body
 
     def create_code_verifier(self, length):
@@ -557,10 +540,6 @@ class Client:
         """
         if token_placement != AUTH_HEADER:
             raise ValueError("Invalid token placement.")
-
-        headers = tokens.prepare_mac_header(self.access_token, uri,
-                                            self.mac_key, http_method, headers=headers, body=body, ext=ext,
-                                            hash_algorithm=self.mac_algorithm, **kwargs)
         return uri, headers, body
 
     def _populate_attributes(self, response):
