@@ -42,7 +42,8 @@ class ResourceEndpoint(BaseEndpoint):
     """
 
     def __init__(self, default_token, token_types):
-        BaseEndpoint.__init__(self)
+        """Initialize the resource endpoint with a default token and token type handlers."""
+        self._default_token = default_token
         self._tokens = token_types
         self._default_token = default_token
 
