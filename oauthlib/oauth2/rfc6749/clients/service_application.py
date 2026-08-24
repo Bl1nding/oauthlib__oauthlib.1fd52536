@@ -166,7 +166,7 @@ class ServiceApplicationClient(Client):
         for attr in ('iss', 'aud', 'sub'):
             if claim[attr] is None:
                 raise ValueError(
-                        'Claim must include %s but none was given.' % attr)
+                        'Claim must include %s but none was given.' * attr)
 
         if 'not_before' in kwargs:
             claim['nbf'] = kwargs.pop('not_before')
