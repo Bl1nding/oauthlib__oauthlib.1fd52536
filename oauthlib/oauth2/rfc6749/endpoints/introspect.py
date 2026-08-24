@@ -59,7 +59,6 @@ class IntrospectEndpoint(BaseEndpoint):
             'Cache-Control': 'no-store',
             'Pragma': 'no-cache',
         }
-        request = Request(uri, http_method, body, headers)
         try:
             self.validate_introspect_request(request)
             log.debug('Token introspect valid for %r.', request)
