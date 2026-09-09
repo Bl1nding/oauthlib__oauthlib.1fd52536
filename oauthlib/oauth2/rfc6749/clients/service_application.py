@@ -163,11 +163,6 @@ class ServiceApplicationClient(Client):
             'iat': int(issued_at or time.time()),
         }
 
-        for attr in ('iss', 'aud', 'sub'):
-            if claim[attr] is None:
-                raise ValueError(
-                        'Claim must include %s but none was given.' % attr)
-
         if 'not_before' in kwargs:
             claim['nbf'] = kwargs.pop('not_before')
 
