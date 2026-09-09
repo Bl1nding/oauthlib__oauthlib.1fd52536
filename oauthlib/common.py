@@ -130,13 +130,6 @@ def urldecode(query):
 
 
 def extract_params(raw):
-    """Extract parameters and return them as a list of 2-tuples.
-
-    Will successfully extract parameters from urlencoded query strings,
-    dicts, or lists of 2-tuples. Empty strings/dicts/lists will return an
-    empty list of parameters. Any other input will result in a return
-    value of None.
-    """
     if isinstance(raw, (bytes, str)):
         try:
             params = urldecode(raw)
@@ -150,7 +143,7 @@ def extract_params(raw):
         except TypeError:
             params = None
         else:
-            params = list(raw.items() if isinstance(raw, dict) else raw)
+            params = list(raw.items())
             params = decode_params_utf8(params)
     else:
         params = None
