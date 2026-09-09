@@ -89,9 +89,6 @@ class GrantTypeBase:
         self._code_modifiers = []
         self._token_modifiers = []
 
-        for kw, val in kwargs.items():
-            setattr(self, kw, val)
-
     def _setup_custom_validators(self, kwargs):
         post_auth = kwargs.get('post_auth', [])
         post_token = kwargs.get('post_token', [])
