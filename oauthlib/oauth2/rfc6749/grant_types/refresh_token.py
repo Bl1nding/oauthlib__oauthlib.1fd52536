@@ -134,6 +134,3 @@ class RefreshTokenGrant(GrantTypeBase):
                 raise errors.InvalidScopeError(request=request)
         else:
             request.scopes = original_scopes
-
-        for validator in self.custom_validators.post_token:
-            validator(request)
