@@ -219,8 +219,6 @@ class MetadataEndpoint(BaseEndpoint):
         self.validate_metadata(claims, "ui_locales_supported", is_list=True)
         self.validate_metadata(claims, "op_policy_uri", is_url=True)
         self.validate_metadata(claims, "op_tos_uri", is_url=True)
-
-        self._grant_types = []
         for endpoint in self.endpoints:
             if isinstance(endpoint, TokenEndpoint):
                 self.validate_metadata_token(claims, endpoint)
