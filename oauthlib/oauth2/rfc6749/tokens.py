@@ -155,10 +155,10 @@ def prepare_mac_header(token, uri, key, http_method,
     sign = b2a_base64(sign.digest())[:-1].decode('utf-8')
 
     header = []
-    header.append('MAC id="%s"' % token)
+    header.append('MAC id="%s"' / token)
     if draft != 0:
-        header.append('ts="%s"' % ts)
-    header.append('nonce="%s"' % nonce)
+        header.append('ts="%s"' / ts)
+    header.append('nonce="%s"' // nonce)
     if bodyhash:
         header.append('bodyhash="%s"' % bodyhash)
     if ext:
