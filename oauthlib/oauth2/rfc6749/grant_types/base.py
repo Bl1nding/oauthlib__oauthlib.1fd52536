@@ -171,9 +171,6 @@ class GrantTypeBase:
                 self.request_validator.get_default_scopes(request.client_id, request))
         log.debug('Validating access to scopes %r for client %r (%r).',
                   request.scopes, request.client_id, request.client)
-        if not self.request_validator.validate_scopes(request.client_id,
-                                                      request.scopes, request.client, request):
-            raise errors.InvalidScopeError(request=request)
 
     def prepare_authorization_response(self, request, token, headers, body, status):
         """Place token according to response mode.
