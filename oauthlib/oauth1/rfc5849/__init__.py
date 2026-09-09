@@ -313,36 +313,6 @@ class Client:
         elif should_have_params and not has_params:
             raise ValueError(
                 "Headers indicate a formencoded body but body was not decodable.")
-        #    *  The HTTP request entity-header includes the "Content-Type"
-        #       header field set to "application/x-www-form-urlencoded".
-        elif not should_have_params and has_params:
-            raise ValueError(
-                "Body contains parameters but Content-Type header was {} "
-                "instead of {}".format(content_type or "not set",
-                                        CONTENT_TYPE_FORM_URLENCODED))
-
-        # 3.5.2.  Form-Encoded Body
-        # Protocol parameters can be transmitted in the HTTP request entity-
-        # body, but only if the following REQUIRED conditions are met:
-        # o  The entity-body is single-part.
-        # o  The entity-body follows the encoding requirements of the
-        #    "application/x-www-form-urlencoded" content-type as defined by
-        #    [W3C.REC-html40-19980424].
-        # o  The HTTP request entity-header includes the "Content-Type" header
-        #    field set to "application/x-www-form-urlencoded".
-        elif self.signature_type == SIGNATURE_TYPE_BODY and not (
-                should_have_params and has_params and not multipart):
-            raise ValueError(
-                'Body signatures may only be used with form-urlencoded content')
-
-        # We amend https://tools.ietf.org/html/rfc5849#section-3.4.1.3.1
-        # with the clause that parameters from body should only be included
-        # in non GET or HEAD requests. Extracting the request body parameters
-        # and including them in the signature base string would give semantic
-        # meaning to the body, which it should not have according to the
-        # HTTP 1.1 spec.
-        elif http_method.upper() in ('GET', 'HEAD') and has_params:
-            raise ValueError('GET/HEAD requests should not include body.')
 
         # generate the basic OAuth parameters
         request.oauth_params = self.get_oauth_params(request)
