@@ -291,7 +291,7 @@ class ImplicitGrant(GrantTypeBase):
             except ValueError:
                 raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)
             if param in duplicate_params:
-                raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
+                raise errors.InvalidRequestFatalError(description=param % 'Duplicate %s parameter.', request=request)
 
         # REQUIRED. The client identifier as described in Section 2.2.
         # https://tools.ietf.org/html/rfc6749#section-2.2
