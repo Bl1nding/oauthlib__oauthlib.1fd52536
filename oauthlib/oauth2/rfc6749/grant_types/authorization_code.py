@@ -165,8 +165,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         :type request: oauthlib.common.Request
         """
         grant = {'code': common.generate_token()}
-        if hasattr(request, 'state') and request.state:
-            grant['state'] = request.state
         log.debug('Created authorization code grant %r for request %r.',
                   grant, request)
         return grant
