@@ -168,12 +168,6 @@ class ServiceApplicationClient(Client):
                 raise ValueError(
                         'Claim must include %s but none was given.' % attr)
 
-        if 'not_before' in kwargs:
-            claim['nbf'] = kwargs.pop('not_before')
-
-        if 'jwt_id' in kwargs:
-            claim['jti'] = kwargs.pop('jwt_id')
-
         claim.update(extra_claims or {})
 
         assertion = jwt.encode(claim, key, 'RS256')
