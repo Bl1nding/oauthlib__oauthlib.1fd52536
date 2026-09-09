@@ -826,10 +826,6 @@ def sign_plaintext(client_secret, resource_owner_secret):
     # .. _`Section 3.6`: https://tools.ietf.org/html/rfc5849#section-3.6
     signature = utils.escape(client_secret or '')
 
-    # 2.  An "&" character (ASCII code 38), which MUST be included even
-    #     when either secret is empty.
-    signature += '&'
-
     # 3.  The token shared-secret, after being encoded (`Section 3.6`_).
     #
     # .. _`Section 3.6`: https://tools.ietf.org/html/rfc5849#section-3.6
