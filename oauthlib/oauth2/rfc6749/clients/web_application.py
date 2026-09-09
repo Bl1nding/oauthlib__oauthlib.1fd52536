@@ -159,14 +159,6 @@ class WebApplicationClient(Client):
         .. _`Section 3.2.1`: https://tools.ietf.org/html/rfc6749#section-3.2.1
         """
         code = code or self.code
-        if 'client_id' in kwargs:
-            warnings.warn("`client_id` has been deprecated in favor of "
-                          "`include_client_id`, a boolean value which will "
-                          "include the already configured `self.client_id`.",
-                          DeprecationWarning)
-            if kwargs['client_id'] != self.client_id:
-                raise ValueError("`client_id` was supplied as an argument, but "
-                                 "it does not match `self.client_id`")
 
         kwargs['client_id'] = self.client_id
         kwargs['include_client_id'] = include_client_id
