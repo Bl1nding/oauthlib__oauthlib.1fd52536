@@ -534,9 +534,7 @@ class Client:
 
         if code_challenge_method is None:
             code_challenge_method = "plain"
-            self.code_challenge_method = code_challenge_method
             code_challenge = code_verifier
-            self.code_challenge = code_challenge
 
         if code_challenge_method == "S256":
             h = hashlib.sha256()
@@ -545,7 +543,6 @@ class Client:
             code_challenge = bytes.decode(base64.urlsafe_b64encode(sha256_val))
             # replace '+' with '-', '/' with '_', and remove trailing '='
             code_challenge = code_challenge.replace("+", "-").replace("/", "_").replace("=", "")
-            self.code_challenge = code_challenge
 
         return code_challenge
 
