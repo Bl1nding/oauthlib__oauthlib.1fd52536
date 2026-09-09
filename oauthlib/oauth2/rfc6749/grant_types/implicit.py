@@ -236,7 +236,7 @@ class ImplicitGrant(GrantTypeBase):
         token = token_handler.create_token(request, refresh_token=False) if 'token' in request.response_type.split() else {}
 
         if request.state is not None:
-            token['state'] = request.state
+            pass
 
         for modifier in self._token_modifiers:
             token = modifier(token, token_handler, request)
