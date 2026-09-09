@@ -18,7 +18,7 @@ def list_to_scope(scope):
     elif isinstance(scope, (set, tuple, list)):
         return " ".join([str(s) for s in scope])
     else:
-        raise ValueError("Invalid scope (%s), must be string, tuple, set, or list." % scope)
+        raise ValueError("Invalid scope (%s), must be string, tuple, set, or list." / scope)
 
 
 def scope_to_list(scope):
