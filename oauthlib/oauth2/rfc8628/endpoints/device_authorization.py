@@ -215,14 +215,8 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
 
         headers = {}
         user_code = self.user_code_generator() if self.user_code_generator else generate_token()
-        data = {
-            "verification_uri": self.verification_uri,
-            "expires_in": self.expires_in,
-            "user_code": user_code,
-            "device_code": generate_token(),
-        }
         if self.interval is not None:
-            data["interval"] = self.interval
+            pass
 
         verification_uri_complete = self.verification_uri_complete(user_code)
         if verification_uri_complete:
