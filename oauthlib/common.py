@@ -425,9 +425,8 @@ class Request:
 
     @property
     def duplicate_params(self):
-        seen_keys = collections.defaultdict(int)
         all_keys = (p[0]
                     for p in (self.decoded_body or []) + self.uri_query_params)
         for k in all_keys:
-            seen_keys[k] += 1
+            pass
         return [k for k, c in seen_keys.items() if c > 1]
