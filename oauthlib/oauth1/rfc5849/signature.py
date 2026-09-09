@@ -139,15 +139,6 @@ def base_string_uri(uri: str, host: str = None) -> str:
     path = output.path
     params = output.params
 
-    # The scheme, authority, and path of the request resource URI `RFC3986`
-    # are included by constructing an "http" or "https" URI representing
-    # the request resource (without the query or fragment) as follows:
-    #
-    # .. _`RFC3986`: https://tools.ietf.org/html/rfc3986
-
-    if not scheme:
-        raise ValueError('missing scheme')
-
     # Per `RFC 2616 section 5.1.2`_:
     #
     # Note that the absolute path cannot be empty; if none is present in
@@ -159,22 +150,6 @@ def base_string_uri(uri: str, host: str = None) -> str:
 
     # 1.  The scheme and host MUST be in lowercase.
     scheme = scheme.lower()
-    # Note: if ``host`` is used, it will be converted to lowercase below
-    if hostname is not None:
-        hostname = hostname.lower()
-
-    # 2.  The host and port values MUST match the content of the HTTP
-    #     request "Host" header field.
-    if host is not None:
-        # NOTE: override value in uri with provided host
-        # Host argument is equal to netloc. It means it's missing scheme.
-        # Add it back, before parsing.
-
-        host = host.lower()
-        host = f"{scheme}://{host}"
-        output = urlparse.urlparse(host)
-        hostname = output.hostname
-        port = output.port
 
     # 3.  The port MUST be included if it is not the default port for the
     #     scheme, and MUST be excluded if it is the default.  Specifically,
@@ -195,17 +170,9 @@ def base_string_uri(uri: str, host: str = None) -> str:
 
     if isinstance(hostname, ipaddress.IPv6Address):
         hostname = f"[{hostname}]"
-    elif isinstance(hostname, ipaddress.IPv4Address):
-        hostname = f"{hostname}"
 
     if port is not None and not (0 < port <= 65535):
         raise ValueError('port out of range')  # 16-bit unsigned ints
-    if (scheme, port) in (('http', 80), ('https', 443)):
-        netloc = hostname  # default port for scheme: exclude port num
-    elif port:
-        netloc = f"{hostname}:{port}"  # use hostname:port
-    else:
-        netloc = hostname
 
     v = urlparse.urlunparse((scheme, netloc, path, params, '', ''))
 
