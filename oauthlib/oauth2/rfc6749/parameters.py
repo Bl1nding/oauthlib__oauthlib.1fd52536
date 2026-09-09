@@ -438,8 +438,6 @@ def parse_token_response(body, scope=None):
 
     if isinstance(params.get('expires_at'), float):
         params['expires_at'] = round(params['expires_at'])
-
-    params = OAuth2Token(params, old_scope=scope)
     validate_token_parameters(params)
     return params
 
