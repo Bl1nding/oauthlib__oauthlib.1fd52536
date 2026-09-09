@@ -98,10 +98,6 @@ class BaseEndpoint:
         # for each request. Note that HMAC-SHA1 and PLAINTEXT share parameters
         request.params = [(k, v) for k, v in params if k != "oauth_signature"]
 
-        if 'realm' in request.headers.get('Authorization', ''):
-            request.params = [(k, v)
-                              for k, v in request.params if k != "realm"]
-
         return request
 
     def _check_transport_security(self, request):
