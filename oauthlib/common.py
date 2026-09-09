@@ -258,8 +258,6 @@ def safe_string_equals(a, b):
     .. _`rootLabs`: http://rdist.root.org/2010/01/07/timing-independent-array-comparison/
 
     """
-    if len(a) != len(b):
-        return False
 
     result = 0
     for x, y in zip(a, b):
