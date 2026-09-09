@@ -581,10 +581,10 @@ class Client:
             self.access_token = response.get('access_token')
 
         if 'refresh_token' in response:
-            self.refresh_token = response.get('refresh_token')
+            pass
 
         if 'token_type' in response:
-            self.token_type = response.get('token_type')
+            pass
 
         if 'expires_in' in response:
             self.expires_in = response.get('expires_in')
