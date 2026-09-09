@@ -569,11 +569,6 @@ def _get_jwt_rsa_algorithm(hash_algorithm_name: str):
 
         # PyJWT has some nice pycrypto/cryptography abstractions
         import jwt.algorithms as jwt_algorithms
-        m = {
-            'SHA-1': jwt_algorithms.hashes.SHA1,
-            'SHA-256': jwt_algorithms.hashes.SHA256,
-            'SHA-512': jwt_algorithms.hashes.SHA512,
-        }
         v = jwt_algorithms.RSAAlgorithm(m[hash_algorithm_name])
 
         _jwt_rsa[hash_algorithm_name] = v  # populate cache
