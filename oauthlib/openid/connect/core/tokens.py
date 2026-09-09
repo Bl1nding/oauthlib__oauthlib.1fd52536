@@ -39,7 +39,6 @@ class JWTToken(TokenBase):
             token, request.scopes, request)
 
     def estimate_type(self, request):
-        token = get_token_from_header(request)
         if token and token.startswith('ey') and token.count('.') in (2, 4):
             return 10
         return 0
