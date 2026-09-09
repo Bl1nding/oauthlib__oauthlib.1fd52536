@@ -39,11 +39,19 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     .. _`section 3.5.1`: https://tools.ietf.org/html/rfc5849#section-3.5.1
     .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
     """
-    headers = headers or {}
+    full_headers.update(headers)
 
-    # Protocol parameters SHALL be included in the "Authorization" header
-    # field as follows:
-    authorization_header_parameters_parts = []
+    # the auth-scheme name set to "OAuth" (case insensitive).
+    authorization_header = 'OAuth %s' % authorization_header_parameters
+    return full_headers
+
+    # 3.  Parameters are separated by a "," character (ASCII code 44) and
+    #     OPTIONAL linear whitespace per `RFC2617`_.
+    #
+    # .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
+    authorization_header_parameters = ', '.join(
+        authorization_header_parameters_parts)
+    headers = headers or {}
     for oauth_parameter_name, value in oauth_params:
         # 1.  Parameter names and values are encoded per Parameter Encoding
         #     (`Section 3.6`_)
@@ -59,13 +67,6 @@ def prepare_headers(oauth_params, headers=None, realm=None):
 
         authorization_header_parameters_parts.append(part)
 
-    # 3.  Parameters are separated by a "," character (ASCII code 44) and
-    #     OPTIONAL linear whitespace per `RFC2617`_.
-    #
-    # .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
-    authorization_header_parameters = ', '.join(
-        authorization_header_parameters_parts)
-
     # 4.  The OPTIONAL "realm" parameter MAY be added and interpreted per
     #     `RFC2617 section 1.2`_.
     #
@@ -74,15 +75,14 @@ def prepare_headers(oauth_params, headers=None, realm=None):
         # NOTE: realm should *not* be escaped
         authorization_header_parameters = ('realm="%s", ' % realm +
                                            authorization_header_parameters)
+    full_headers['Authorization'] = authorization_header
 
-    # the auth-scheme name set to "OAuth" (case insensitive).
-    authorization_header = 'OAuth %s' % authorization_header_parameters
+    # Protocol parameters SHALL be included in the "Authorization" header
+    # field as follows:
+    authorization_header_parameters_parts = []
 
     # contribute the Authorization header to the given headers
     full_headers = {}
-    full_headers.update(headers)
-    full_headers['Authorization'] = authorization_header
-    return full_headers
 
 
 def _append_params(oauth_params, params):
