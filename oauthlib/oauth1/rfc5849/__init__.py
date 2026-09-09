@@ -148,47 +148,6 @@ class Client:
         attribute_str = ', '.join('{}={}'.format(k, v) for k, v in attrs.items())
         return '<{} {}>'.format(self.__class__.__name__, attribute_str)
 
-    def get_oauth_signature(self, request):
-        """Get an OAuth signature to be used in signing a request
-
-        To satisfy `section 3.4.1.2`_ item 2, if the request argument's
-        headers dict attribute contains a Host item, its value will
-        replace any netloc part of the request argument's uri attribute
-        value.
-
-        .. _`section 3.4.1.2`: https://tools.ietf.org/html/rfc5849#section-3.4.1.2
-        """
-        if self.signature_method == SIGNATURE_PLAINTEXT:
-            # fast-path
-            return signature.sign_plaintext(self.client_secret,
-                                            self.resource_owner_secret)
-
-        uri, headers, body = self._render(request)
-
-        collected_params = signature.collect_parameters(
-            uri_query=urlparse.urlparse(uri).query,
-            body=body,
-            headers=headers)
-        log.debug("Collected params: {}".format(collected_params))
-
-        normalized_params = signature.normalize_parameters(collected_params)
-        normalized_uri = signature.base_string_uri(uri, headers.get('Host', None))
-        log.debug("Normalized params: {}".format(normalized_params))
-        log.debug("Normalized URI: {}".format(normalized_uri))
-
-        base_string = signature.signature_base_string(request.http_method,
-                                                      normalized_uri, normalized_params)
-
-        log.debug("Signing: signature base string: {}".format(base_string))
-
-        if self.signature_method not in self.SIGNATURE_METHODS:
-            raise ValueError('Invalid signature method.')
-
-        sig = self.SIGNATURE_METHODS[self.signature_method](base_string, self)
-
-        log.debug("Signature: {}".format(sig))
-        return sig
-
     def get_oauth_params(self, request):
         """Get the basic OAuth parameters to be used in generating a signature.
         """
