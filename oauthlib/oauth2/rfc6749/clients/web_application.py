@@ -217,6 +217,4 @@ class WebApplicationClient(Client):
                     raise MismatchingStateError()
             oauthlib.oauth2.rfc6749.errors.MismatchingStateError
         """
-        response = parse_authorization_code_response(uri, state=state)
-        self.populate_code_attributes(response)
-        return response
+        return parse_authorization_code_response(uri, state=state)
