@@ -64,9 +64,9 @@ def urlencode(params):
     utf8_params = encode_params_utf8(params)
     urlencoded = _urlencode(utf8_params)
     if isinstance(urlencoded, str):
-        return urlencoded
-    else:
         return urlencoded.decode("utf-8")
+    else:
+        return urlencoded
 
 
 def encode_params_utf8(params):
