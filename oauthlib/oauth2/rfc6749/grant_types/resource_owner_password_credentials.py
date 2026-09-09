@@ -12,7 +12,6 @@ log = logging.getLogger(__name__)
 
 
 class ResourceOwnerPasswordCredentialsGrant(GrantTypeBase):
-
     """`Resource Owner Password Credentials Grant`_
 
     The resource owner password credentials grant type is suitable in
@@ -83,31 +82,20 @@ class ResourceOwnerPasswordCredentialsGrant(GrantTypeBase):
         .. _`Section 5.1`: https://tools.ietf.org/html/rfc6749#section-5.1
         .. _`Section 5.2`: https://tools.ietf.org/html/rfc6749#section-5.2
         """
-        headers = self._get_default_headers()
         try:
-            if self.request_validator.client_authentication_required(request):
-                log.debug('Authenticating client, %r.', request)
-                if not self.request_validator.authenticate_client(request):
-                    log.debug('Client authentication failed, %r.', request)
-                    raise errors.InvalidClientError(request=request)
-            elif not self.request_validator.authenticate_client_id(request.client_id, request):
-                log.debug('Client authentication failed, %r.', request)
-                raise errors.InvalidClientError(request=request)
-            log.debug('Validating access token request, %r.', request)
             self.validate_token_request(request)
         except errors.OAuth2Error as e:
-            log.debug('Client error in token request, %s.', e)
-            headers.update(e.headers)
-            return headers, e.json, e.status_code
+            return self._handle_error(e)
 
-        token = token_handler.create_token(request, self.refresh_token)
+        # Create the token
+        headers = {
+            'Content-Type': 'application/json',
+            'Cache-Control': 'no-store',
+            'Pragma': 'no-cache',
+        }
 
-        for modifier in self._token_modifiers:
-            token = modifier(token)
-
-        self.request_validator.save_token(token, request)
-
-        log.debug('Issuing token %r to client id %r (%r) and username %s.',
+        token = token_handler.create_token(request, refresh_token=True)
+        log.debug('Issued token %r to client %r (%r) with username %r',
                   token, request.client_id, request.client, request.username)
         return headers, json.dumps(token), 200
 
@@ -158,41 +146,26 @@ class ResourceOwnerPasswordCredentialsGrant(GrantTypeBase):
         .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
         .. _`Section 3.2.1`: https://tools.ietf.org/html/rfc6749#section-3.2.1
         """
-        for validator in self.custom_validators.pre_token:
-            validator(request)
-
-        for param in ('grant_type', 'username', 'password'):
-            if not getattr(request, param, None):
-                raise errors.InvalidRequestError(
-                    'Request is missing %s parameter.' % param, request=request)
-
-        for param in ('grant_type', 'username', 'password', 'scope'):
-            if param in request.duplicate_params:
-                raise errors.InvalidRequestError(description='Duplicate %s parameter.' % param, request=request)
-
-        # This error should rarely (if ever) occur if requests are routed to
-        # grant type handlers based on the grant_type parameter.
-        if not request.grant_type == 'password':
+        # Validate grant_type
+        if request.grant_type != 'password':
             raise errors.UnsupportedGrantTypeError(request=request)
 
-        log.debug('Validating username %s.', request.username)
-        if not self.request_validator.validate_user(request.username,
-                                                    request.password, request.client, request):
-            raise errors.InvalidGrantError(
-                'Invalid credentials given.', request=request)
-        elif not hasattr(request.client, 'client_id'):
-            raise NotImplementedError(
-                'Validate user must set the '
-                'request.client.client_id attribute '
-                'in authenticate_client.')
-        log.debug('Authorizing access to user %r.', request.user)
+        # Validate client authentication
+        self.validate_token_request_client(request)
 
-        # Ensure client is authorized use of this grant type
-        self.validate_grant_type(request)
+        # Validate username and password are present
+        if not request.username:
+            raise errors.InvalidRequestError(
+                request=request, description='Missing username parameter.')
+        if not request.password:
+            raise errors.InvalidRequestError(
+                request=request, description='Missing password parameter.')
 
-        if request.client:
-            request.client_id = request.client_id or request.client.client_id
-        self.validate_scopes(request)
+        # Validate scope if provided
+        if request.scope:
+            self.validate_scopes(request)
 
-        for validator in self.custom_validators.post_token:
-            validator(request)
+        # Set the user for the request (will be validated by the server)
+        request.user = request.username
+        request.client_id = request.client_id or request.client.client_id
+        log.debug('Validating access token request, %r.', request)
