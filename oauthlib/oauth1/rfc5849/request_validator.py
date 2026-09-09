@@ -131,10 +131,6 @@ class RequestValidator:
         return 20, 30
 
     @property
-    def timestamp_lifetime(self):
-        return 600
-
-    @property
     def nonce_length(self):
         return 20, 30
 
@@ -149,14 +145,6 @@ class RequestValidator:
     @property
     def enforce_ssl(self):
         return True
-
-    def check_client_key(self, client_key):
-        """Check that the client key only contains safe characters
-        and is no shorter than lower and no longer than upper.
-        """
-        lower, upper = self.client_key_length
-        return (set(client_key) <= self.safe_characters and
-                lower <= len(client_key) <= upper)
 
     def check_request_token(self, request_token):
         """Checks that the request token contains only safe characters
@@ -391,24 +379,6 @@ class RequestValidator:
         * AccessTokenEndpoint
         """
         raise self._subclass_must_implement("get_realms")
-
-    def get_redirect_uri(self, token, request):
-        """Get the redirect URI associated with a request token.
-
-        :param token: The request token string.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: The redirect URI associated with the request token.
-
-        It may be desirable to return a custom URI if the redirect is set to "oob".
-        In this case, the user will be redirected to the returned URI and at that
-        endpoint the verifier can be displayed.
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        """
-        raise self._subclass_must_implement("get_redirect_uri")
 
     def get_rsa_key(self, client_key, request):
         """Retrieves a previously stored client provided RSA key.
@@ -782,30 +752,6 @@ class RequestValidator:
         """
         raise self._subclass_must_implement("verify_realms")
 
-    def save_access_token(self, token, request):
-        """Save an OAuth1 access token.
-
-        :param token: A dict with token credentials.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-
-        The token dictionary will at minimum include
-
-        * ``oauth_token`` the access token string.
-        * ``oauth_token_secret`` the token specific secret used in signing.
-        * ``oauth_authorized_realms`` a space separated list of realms.
-
-        Client key can be obtained from ``request.client_key``.
-
-        The list of realms (not joined string) can be obtained from
-        ``request.realm``.
-
-        This method is used by
-
-        * AccessTokenEndpoint
-        """
-        raise self._subclass_must_implement("save_access_token")
-
     def save_request_token(self, token, request):
         """Save an OAuth1 request token.
 
@@ -826,24 +772,3 @@ class RequestValidator:
         * RequestTokenEndpoint
         """
         raise self._subclass_must_implement("save_request_token")
-
-    def save_verifier(self, token, verifier, request):
-        """Associate an authorization verifier with a request token.
-
-        :param token: A request token string.
-        :param verifier: A dictionary containing the oauth_verifier and
-                        oauth_token
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-
-        We need to associate verifiers with tokens for validation during the
-        access token request.
-
-        Note that unlike save_x_token token here is the ``oauth_token`` token
-        string from the request token saved previously.
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        """
-        raise self._subclass_must_implement("save_verifier")
