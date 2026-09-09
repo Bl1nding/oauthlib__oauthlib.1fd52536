@@ -249,13 +249,6 @@ class ImplicitGrant(GrantTypeBase):
         return self.prepare_authorization_response(
             request, token, {}, None, 302)
 
-    def validate_authorization_request(self, request):
-        """
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        """
-        return self.validate_token_request(request)
-
     def validate_token_request(self, request):
         """Check the token request for normal and fatal errors.
 
@@ -356,18 +349,3 @@ class ImplicitGrant(GrantTypeBase):
         )
 
         return request.scopes, request_info
-
-    def _run_custom_validators(self,
-                               request,
-                               validations,
-                               request_info=None):
-        # Make a copy so we don't modify the existing request_info dict
-        request_info = {} if request_info is None else request_info.copy()
-        # For implicit grant, auth_validators and token_validators are
-        # basically equivalent since the token is returned from the
-        # authorization endpoint.
-        for validator in validations:
-            result = validator(request)
-            if result is not None:
-                request_info.update(result)
-        return request_info
