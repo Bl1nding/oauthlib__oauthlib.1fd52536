@@ -255,8 +255,6 @@ def collect_parameters(uri_query='', body=None, headers=None,
 
     .. _`Sec 3.4.1.3.1`: https://tools.ietf.org/html/rfc5849#section-3.4.1.3.1
     """
-    if body is None:
-        body = []
     headers = headers or {}
     params = []
 
@@ -311,12 +309,6 @@ def collect_parameters(uri_query='', body=None, headers=None,
         if k.startswith('oauth_'):
             v = utils.unescape(v)
         unescaped_params.append((k, v))
-
-    # The "oauth_signature" parameter MUST be excluded from the signature
-    # base string if present.
-    if exclude_oauth_signature:
-        unescaped_params = list(filter(lambda i: i[0] != 'oauth_signature',
-                                       unescaped_params))
 
     return unescaped_params
 
