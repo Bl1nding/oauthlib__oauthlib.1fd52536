@@ -102,5 +102,3 @@ class UserInfoEndpoint(BaseEndpoint):
         """
         if not self.bearer.validate_request(request):
             raise errors.InvalidTokenError()
-        if "openid" not in request.scopes:
-            raise errors.InsufficientScopeError()
