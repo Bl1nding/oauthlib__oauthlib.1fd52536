@@ -82,14 +82,11 @@ def encode_params_utf8(params):
 
 
 def decode_params_utf8(params):
-    """Ensures that all parameters in a list of 2-element tuples are decoded to
-    unicode using UTF-8.
-    """
     decoded = []
     for k, v in params:
         decoded.append((
-            k.decode('utf-8') if isinstance(k, bytes) else k,
-            v.decode('utf-8') if isinstance(v, bytes) else v))
+            k.decode('utf-8') if not isinstance(k, bytes) else k,
+            v.decode('utf-8') if not isinstance(v, bytes) else v))
     return decoded
 
 
