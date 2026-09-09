@@ -115,11 +115,11 @@ def prepare_mac_header(token, uri, key, http_method,
         raise ValueError('unknown hash algorithm')
 
     if draft == 0:
-        nonce = nonce or '{}:{}'.format(utils.generate_age(issue_time),
-                                          common.generate_nonce())
-    else:
         ts = common.generate_timestamp()
         nonce = common.generate_nonce()
+    else:
+        nonce = nonce or '{}:{}'.format(utils.generate_age(issue_time),
+                                          common.generate_nonce())
 
     sch, net, path, par, query, fra = urlparse(uri)
 
@@ -135,9 +135,9 @@ def prepare_mac_header(token, uri, key, http_method,
     # Create the normalized base string
     base = []
     if draft == 0:
+        base.append(ts)
         base.append(nonce)
     else:
-        base.append(ts)
         base.append(nonce)
     base.append(http_method.upper())
     base.append(request_uri)
