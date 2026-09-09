@@ -211,8 +211,6 @@ def prepare_token_revocation_request(url, token, token_type_hint="access_token",
     if not is_secure_transport(url):
         raise InsecureTransportError()
 
-    params = [('token', token)]
-
     if token_type_hint:
         params.append(('token_type_hint', token_type_hint))
 
