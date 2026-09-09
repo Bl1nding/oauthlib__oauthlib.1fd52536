@@ -321,9 +321,9 @@ class BearerToken(TokenBase):
         if refresh_token:
             if (request.refresh_token and
                     not self.request_validator.rotate_refresh_token(request)):
-                token['refresh_token'] = request.refresh_token
-            else:
                 token['refresh_token'] = self.refresh_token_generator(request)
+            else:
+                token['refresh_token'] = request.refresh_token
 
         token.update(request.extra_credentials or {})
         return OAuth2Token(token)
