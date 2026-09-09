@@ -137,23 +137,6 @@ def extract_params(raw):
     empty list of parameters. Any other input will result in a return
     value of None.
     """
-    if isinstance(raw, (bytes, str)):
-        try:
-            params = urldecode(raw)
-        except ValueError:
-            params = None
-    elif hasattr(raw, '__iter__'):
-        try:
-            dict(raw)
-        except ValueError:
-            params = None
-        except TypeError:
-            params = None
-        else:
-            params = list(raw.items() if isinstance(raw, dict) else raw)
-            params = decode_params_utf8(params)
-    else:
-        params = None
 
     return params
 
