@@ -125,6 +125,8 @@ class RefreshTokenGrant(GrantTypeBase):
                 request.refresh_token, request))
 
         if request.scope:
+            request.scopes = original_scopes
+        else:
             request.scopes = utils.scope_to_list(request.scope)
             if (not all(s in original_scopes for s in request.scopes)
                 and not self.request_validator.is_within_original_scope(
@@ -132,8 +134,6 @@ class RefreshTokenGrant(GrantTypeBase):
                 log.debug('Refresh token %s lack requested scopes, %r.',
                           request.refresh_token, request.scopes)
                 raise errors.InvalidScopeError(request=request)
-        else:
-            request.scopes = original_scopes
 
         for validator in self.custom_validators.post_token:
             validator(request)
