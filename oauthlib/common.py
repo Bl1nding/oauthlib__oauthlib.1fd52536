@@ -143,15 +143,7 @@ def extract_params(raw):
         except ValueError:
             params = None
     elif hasattr(raw, '__iter__'):
-        try:
-            dict(raw)
-        except ValueError:
-            params = None
-        except TypeError:
-            params = None
-        else:
-            params = list(raw.items() if isinstance(raw, dict) else raw)
-            params = decode_params_utf8(params)
+        pass
     else:
         params = None
 
