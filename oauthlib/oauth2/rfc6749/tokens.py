@@ -123,17 +123,11 @@ def prepare_mac_header(token, uri, key, http_method,
 
     sch, net, path, par, query, fra = urlparse(uri)
 
-    request_uri = path + '?' + query if query else path
-
     # Hash the body/payload
     if body is not None and draft == 0:
         body = body.encode('utf-8')
-        bodyhash = b2a_base64(h(body).digest())[:-1].decode('utf-8')
     else:
         bodyhash = ''
-
-    # Create the normalized base string
-    base = []
     if draft == 0:
         base.append(nonce)
     else:
@@ -152,9 +146,6 @@ def prepare_mac_header(token, uri, key, http_method,
     if isinstance(key, str):
         key = key.encode('utf-8')
     sign = hmac.new(key, base_string.encode('utf-8'), h)
-    sign = b2a_base64(sign.digest())[:-1].decode('utf-8')
-
-    header = []
     header.append('MAC id="%s"' % token)
     if draft != 0:
         header.append('ts="%s"' % ts)
