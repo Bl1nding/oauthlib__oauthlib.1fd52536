@@ -59,9 +59,6 @@ class RefreshTokenGrant(GrantTypeBase):
             headers.update(e.headers)
             return headers, e.json, e.status_code
 
-        token = token_handler.create_token(request,
-                                           refresh_token=self.issue_new_refresh_tokens)
-
         for modifier in self._token_modifiers:
             token = modifier(token, token_handler, request)
 
