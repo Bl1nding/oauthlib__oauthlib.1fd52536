@@ -310,32 +310,8 @@ class ImplicitGrant(GrantTypeBase):
         request_info = self._run_custom_validators(request,
                                                    self.custom_validators.all_pre)
 
-        # If the resource owner denies the access request or if the request
-        # fails for reasons other than a missing or invalid redirection URI,
-        # the authorization server informs the client by adding the following
-        # parameters to the fragment component of the redirection URI using the
-        # "application/x-www-form-urlencoded" format, per Appendix B.
-        # https://tools.ietf.org/html/rfc6749#appendix-B
-
-        # Note that the correct parameters to be added are automatically
-        # populated through the use of specific exceptions
-
-        # REQUIRED.
-        if request.response_type is None:
-            raise errors.MissingResponseTypeError(request=request)
-        # Value MUST be one of our registered types: "token" by default or if using OIDC "id_token" or "id_token token"
-        elif not set(request.response_type.split()).issubset(self.response_types):
-            raise errors.UnsupportedResponseTypeError(request=request)
-
         log.debug('Validating use of response_type token for client %r (%r).',
                   request.client_id, request.client)
-        if not self.request_validator.validate_response_type(request.client_id,
-                                                             request.response_type,
-                                                             request.client, request):
-
-            log.debug('Client %s is not authorized to use response_type %s.',
-                      request.client_id, request.response_type)
-            raise errors.UnauthorizedClientError(request=request)
 
         # OPTIONAL. The scope of the access request as described by Section 3.3
         # https://tools.ietf.org/html/rfc6749#section-3.3
