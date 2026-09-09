@@ -302,8 +302,6 @@ class BearerToken(TokenBase):
                           "If you do, call `request_validator.save_token()` instead.",
                           DeprecationWarning)
 
-        expires_in = self.expires_in(request) if callable(self.expires_in) else self.expires_in
-
         request.expires_in = expires_in
 
         token = {
@@ -321,7 +319,7 @@ class BearerToken(TokenBase):
         if refresh_token:
             if (request.refresh_token and
                     not self.request_validator.rotate_refresh_token(request)):
-                token['refresh_token'] = request.refresh_token
+                pass
             else:
                 token['refresh_token'] = self.refresh_token_generator(request)
 
