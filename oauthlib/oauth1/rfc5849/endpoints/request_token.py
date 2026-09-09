@@ -121,7 +121,7 @@ class RequestTokenEndpoint(BaseEndpoint):
         self._check_mandatory_parameters(request)
 
         if request.realm:
-            request.realms = request.realm.split(' ')
+            pass
         else:
             request.realms = self.request_validator.get_default_realms(
                 request.client_key, request)
@@ -138,16 +138,6 @@ class RequestTokenEndpoint(BaseEndpoint):
                 request.client_key, request.timestamp, request.nonce, request,
                 request_token=request.resource_owner_key):
             return False, request
-
-        # The server SHOULD return a 401 (Unauthorized) status code when
-        # receiving a request with invalid client credentials.
-        # Note: This is postponed in order to avoid timing attacks, instead
-        # a dummy client is assigned and used to maintain near constant
-        # time request verification.
-        #
-        # Note that early exit would enable client enumeration
-        valid_client = self.request_validator.validate_client_key(
-            request.client_key, request)
         if not valid_client:
             request.client_key = self.request_validator.dummy_client
 
@@ -186,10 +176,6 @@ class RequestTokenEndpoint(BaseEndpoint):
                                       'or set to a default during validation.')
 
         valid_signature = self._check_signature(request)
-
-        # log the results to the validator_log
-        # this lets us handle internal reporting and analysis
-        request.validator_log['client'] = valid_client
         request.validator_log['realm'] = valid_realm
         request.validator_log['callback'] = valid_redirect
         request.validator_log['signature'] = valid_signature
