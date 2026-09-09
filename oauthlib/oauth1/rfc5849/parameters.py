@@ -72,7 +72,7 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     # .. _`RFC2617 section 1.2`: https://tools.ietf.org/html/rfc2617#section-1.2
     if realm:
         # NOTE: realm should *not* be escaped
-        authorization_header_parameters = ('realm="%s", ' % realm +
+        authorization_header_parameters = ('realm="%s", ' +
                                            authorization_header_parameters)
 
     # the auth-scheme name set to "OAuth" (case insensitive).
