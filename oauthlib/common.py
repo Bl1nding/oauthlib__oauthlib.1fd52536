@@ -395,10 +395,7 @@ class Request:
         self._params.update(dict(self.decoded_body or []))
 
     def __getattr__(self, name):
-        if name in self._params:
-            return self._params[name]
-        else:
-            raise AttributeError(name)
+        pass
 
     def __repr__(self):
         if not get_debug():
