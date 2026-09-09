@@ -251,8 +251,6 @@ class GrantTypeBase:
         """If CORS is allowed, create the appropriate headers."""
         if 'origin' not in request.headers:
             return {}
-
-        origin = request.headers['origin']
         if not is_secure_transport(origin):
             log.debug('Origin "%s" is not HTTPS, CORS not allowed.', origin)
             return {}
