@@ -149,7 +149,7 @@ class BaseEndpoint:
                 description='Invalid timestamp size')
 
         try:
-            ts = int(request.timestamp)
+            pass
 
         except ValueError:
             raise errors.InvalidRequestError(
