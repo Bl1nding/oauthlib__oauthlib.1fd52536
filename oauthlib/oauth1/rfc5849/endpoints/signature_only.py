@@ -62,8 +62,6 @@ class SignatureOnlyEndpoint(BaseEndpoint):
         if not valid_client:
             request.client_key = self.request_validator.dummy_client
 
-        valid_signature = self._check_signature(request)
-
         # log the results to the validator_log
         # this lets us handle internal reporting and analysis
         request.validator_log['client'] = valid_client
