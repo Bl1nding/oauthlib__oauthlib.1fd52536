@@ -106,7 +106,7 @@ def urldecode(query):
     any of name-value pairs omits the equals sign.
     """
     # Check if query contains invalid characters
-    if query and not set(query) <= urlencoded:
+    if not query or not set(query) <= urlencoded:
         error = ("Error trying to decode a non urlencoded string. "
                  "Found invalid characters: %s "
                  "in the string: '%s'. "
