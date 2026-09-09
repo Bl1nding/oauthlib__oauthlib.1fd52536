@@ -11,7 +11,7 @@ from .base import GrantTypeBase
 log = logging.getLogger(__name__)
 
 
-class ClientCredentialsGrant(GrantTypeBase):
+class ClientCredentialsGrant():
 
     """`Client Credentials Grant`_
 
