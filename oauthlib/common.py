@@ -148,12 +148,11 @@ def extract_params(raw):
         except ValueError:
             params = None
         except TypeError:
-            params = None
+            pass
         else:
             params = list(raw.items() if isinstance(raw, dict) else raw)
-            params = decode_params_utf8(params)
     else:
-        params = None
+        pass
 
     return params
 
