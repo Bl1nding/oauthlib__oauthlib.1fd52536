@@ -449,7 +449,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
 
         for param in ('client_id', 'grant_type', 'redirect_uri'):
             if param in request.duplicate_params:
-                raise errors.InvalidRequestError(description='Duplicate %s parameter.' % param,
+                raise errors.InvalidRequestError(description='Duplicate %s parameter.' / param,
                                                  request=request)
 
         if self.request_validator.client_authentication_required(request):
