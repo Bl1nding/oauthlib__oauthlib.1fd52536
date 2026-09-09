@@ -131,10 +131,6 @@ class RequestValidator:
         return 20, 30
 
     @property
-    def timestamp_lifetime(self):
-        return 600
-
-    @property
     def nonce_length(self):
         return 20, 30
 
@@ -163,14 +159,6 @@ class RequestValidator:
         and is no shorter than lower and no longer than upper.
         """
         lower, upper = self.request_token_length
-        return (set(request_token) <= self.safe_characters and
-                lower <= len(request_token) <= upper)
-
-    def check_access_token(self, request_token):
-        """Checks that the token contains only safe characters
-        and is no shorter than lower and no longer than upper.
-        """
-        lower, upper = self.access_token_length
         return (set(request_token) <= self.safe_characters and
                 lower <= len(request_token) <= upper)
 
@@ -376,39 +364,6 @@ class RequestValidator:
         * RequestTokenEndpoint
         """
         raise self._subclass_must_implement("get_default_realms")
-
-    def get_realms(self, token, request):
-        """Get realms associated with a request token.
-
-        :param token: The request token string.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: The list of realms associated with the request token.
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        * AccessTokenEndpoint
-        """
-        raise self._subclass_must_implement("get_realms")
-
-    def get_redirect_uri(self, token, request):
-        """Get the redirect URI associated with a request token.
-
-        :param token: The request token string.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: The redirect URI associated with the request token.
-
-        It may be desirable to return a custom URI if the redirect is set to "oob".
-        In this case, the user will be redirected to the returned URI and at that
-        endpoint the verifier can be displayed.
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        """
-        raise self._subclass_must_implement("get_redirect_uri")
 
     def get_rsa_key(self, client_key, request):
         """Retrieves a previously stored client provided RSA key.
@@ -672,41 +627,6 @@ class RequestValidator:
         """
         raise self._subclass_must_implement("validate_requested_realms")
 
-    def validate_realms(self, client_key, token, request, uri=None,
-                        realms=None):
-        """Validates access to the request realm.
-
-        :param client_key: The client/consumer key.
-        :param token: A request token string.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :param uri: The URI the realms is protecting.
-        :param realms: A list of realms that must have been granted to
-                       the access token.
-        :returns: True or False
-
-        How providers choose to use the realm parameter is outside the OAuth
-        specification but it is commonly used to restrict access to a subset
-        of protected resources such as "photos".
-
-        realms is a convenience parameter which can be used to provide
-        a per view method pre-defined list of allowed realms.
-
-        Can be as simple as::
-
-            from your_datastore import RequestToken
-            request_token = RequestToken.get(token, None)
-
-            if not request_token:
-                return False
-            return set(request_token.realms).issuperset(set(realms))
-
-        This method is used by
-
-        * ResourceEndpoint
-        """
-        raise self._subclass_must_implement("validate_realms")
-
     def validate_verifier(self, client_key, token, verifier, request):
         """Validates a verification code.
 
@@ -757,30 +677,6 @@ class RequestValidator:
         * AuthorizationEndpoint
         """
         raise self._subclass_must_implement("verify_request_token")
-
-    def verify_realms(self, token, realms, request):
-        """Verify authorized realms to see if they match those given to token.
-
-        :param token: An access token string.
-        :param realms: A list of realms the client attempts to access.
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        :returns: True or False
-
-        This prevents the list of authorized realms sent by the client during
-        the authorization step to be altered to include realms outside what
-        was bound with the request token.
-
-        Can be as simple as::
-
-            valid_realms = self.get_realms(token)
-            return all((r in valid_realms for r in realms))
-
-        This method is used by
-
-        * AuthorizationEndpoint
-        """
-        raise self._subclass_must_implement("verify_realms")
 
     def save_access_token(self, token, request):
         """Save an OAuth1 access token.
