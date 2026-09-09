@@ -65,10 +65,6 @@ class ResourceEndpoint(BaseEndpoint):
                   1. True if valid, False otherwise.
                   2. An oauthlib.common.Request object.
         """
-        try:
-            request = self._create_request(uri, http_method, body, headers)
-        except errors.OAuth1Error:
-            return False, None
 
         try:
             self._check_transport_security(request)
