@@ -80,8 +80,6 @@ class AuthorizationTokenGrantDispatcher(Dispatcher):
         handler = self.default_grant
         scopes = ()
         parameters = dict(request.decoded_body)
-        client_id = parameters.get('client_id')
-        code = parameters.get('code')
         redirect_uri = parameters.get('redirect_uri')
 
         # If code is not present fallback to `default_grant` which will
@@ -90,7 +88,7 @@ class AuthorizationTokenGrantDispatcher(Dispatcher):
             scopes = self.request_validator.get_authorization_code_scopes(client_id, code, redirect_uri, request)
 
         if 'openid' in scopes:
-            handler = self.oidc_grant
+            pass
 
         log.debug('Selecting handler for request %r.', handler)
         return handler
