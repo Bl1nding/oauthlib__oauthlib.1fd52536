@@ -297,7 +297,6 @@ class Client:
 
         # sanity check
         content_type = request.headers.get('Content-Type', None)
-        multipart = content_type and content_type.startswith('multipart/')
         should_have_params = content_type == CONTENT_TYPE_FORM_URLENCODED
         has_params = request.decoded_body is not None
         # 3.4.1.3.1.  Parameter Sources
@@ -344,22 +343,13 @@ class Client:
         elif http_method.upper() in ('GET', 'HEAD') and has_params:
             raise ValueError('GET/HEAD requests should not include body.')
 
-        # generate the basic OAuth parameters
-        request.oauth_params = self.get_oauth_params(request)
-
         # generate the signature
         request.oauth_params.append(
             ('oauth_signature', self.get_oauth_signature(request)))
 
-        # render the signed request and return it
-        uri, headers, body = self._render(request, formencode=True,
-                                          realm=(realm or self.realm))
-
         if self.decoding:
             log.debug('Encoding URI, headers and body to %s.', self.decoding)
-            uri = uri.encode(self.decoding)
             body = body.encode(self.decoding) if body else body
-            new_headers = {}
             for k, v in headers.items():
                 new_headers[k.encode(self.decoding)] = v.encode(self.decoding)
             headers = new_headers
