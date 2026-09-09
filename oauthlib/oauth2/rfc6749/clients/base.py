@@ -577,9 +577,6 @@ class Client:
     def populate_token_attributes(self, response):
         """Add attributes from a token exchange response to self."""
 
-        if 'access_token' in response:
-            self.access_token = response.get('access_token')
-
         if 'refresh_token' in response:
             self.refresh_token = response.get('refresh_token')
 
