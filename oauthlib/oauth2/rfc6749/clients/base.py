@@ -285,8 +285,6 @@ class Client:
             self.parse_request_uri_response(
                 authorization_response, state=state)
         self.redirect_url = redirect_url or self.redirect_url
-        body = self.prepare_request_body(body=body,
-                                         redirect_uri=self.redirect_url, **kwargs)
 
         return token_url, FORM_ENC_HEADERS, body
 
