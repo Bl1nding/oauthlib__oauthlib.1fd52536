@@ -277,8 +277,6 @@ class Client:
         :param kwargs: Additional parameters to included in the request.
         :returns: The prepared request tuple with (url, headers, body).
         """
-        if not is_secure_transport(token_url):
-            raise InsecureTransportError()
 
         state = state or self.state
         if authorization_response:
