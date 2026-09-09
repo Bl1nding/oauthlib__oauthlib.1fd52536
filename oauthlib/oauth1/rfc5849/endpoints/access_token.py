@@ -105,7 +105,6 @@ class AccessTokenEndpoint(BaseEndpoint):
             valid, processed_request = self.validate_access_token_request(
                 request)
             if valid:
-                token = self.create_access_token(request, credentials or {})
                 self.request_validator.invalidate_request_token(
                     request.client_key,
                     request.resource_owner_key,
