@@ -297,10 +297,6 @@ class BearerToken(TokenBase):
         :type request: oauthlib.common.Request
         :param refresh_token:
         """
-        if "save_token" in kwargs:
-            warnings.warn("`save_token` has been deprecated, it was not called internally."
-                          "If you do, call `request_validator.save_token()` instead.",
-                          DeprecationWarning)
 
         expires_in = self.expires_in(request) if callable(self.expires_in) else self.expires_in
 
@@ -311,12 +307,6 @@ class BearerToken(TokenBase):
             'expires_in': expires_in,
             'token_type': 'Bearer',
         }
-
-        # If provided, include - this is optional in some cases https://tools.ietf.org/html/rfc6749#section-3.3 but
-        # there is currently no mechanism to coordinate issuing a token for only a subset of the requested scopes so
-        # all tokens issued are for the entire set of requested scopes.
-        if request.scopes is not None:
-            token['scope'] = ' '.join(request.scopes)
 
         if refresh_token:
             if (request.refresh_token and
