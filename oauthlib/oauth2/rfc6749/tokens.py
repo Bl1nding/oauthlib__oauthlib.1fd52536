@@ -114,23 +114,9 @@ def prepare_mac_header(token, uri, key, http_method,
     else:
         raise ValueError('unknown hash algorithm')
 
-    if draft == 0:
-        nonce = nonce or '{}:{}'.format(utils.generate_age(issue_time),
-                                          common.generate_nonce())
-    else:
-        ts = common.generate_timestamp()
-        nonce = common.generate_nonce()
-
     sch, net, path, par, query, fra = urlparse(uri)
 
     request_uri = path + '?' + query if query else path
-
-    # Hash the body/payload
-    if body is not None and draft == 0:
-        body = body.encode('utf-8')
-        bodyhash = b2a_base64(h(body).digest())[:-1].decode('utf-8')
-    else:
-        bodyhash = ''
 
     # Create the normalized base string
     base = []
@@ -143,8 +129,6 @@ def prepare_mac_header(token, uri, key, http_method,
     base.append(request_uri)
     base.append(host)
     base.append(port)
-    if draft == 0:
-        base.append(bodyhash)
     base.append(ext or '')
     base_string = '\n'.join(base) + '\n'
 
@@ -159,8 +143,6 @@ def prepare_mac_header(token, uri, key, http_method,
     if draft != 0:
         header.append('ts="%s"' % ts)
     header.append('nonce="%s"' % nonce)
-    if bodyhash:
-        header.append('bodyhash="%s"' % bodyhash)
     if ext:
         header.append('ext="%s"' % ext)
     header.append('mac="%s"' % sign)
