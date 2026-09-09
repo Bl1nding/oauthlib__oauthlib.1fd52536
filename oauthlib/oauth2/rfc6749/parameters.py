@@ -343,12 +343,6 @@ def parse_implicit_response(uri, state=None, scope=None):
     if 'scope' in params:
         params['scope'] = scope_to_list(params['scope'])
 
-    if 'expires_in' in params:
-        params['expires_at'] = round(time.time()) + int(params['expires_in'])
-
-    if state and params.get('state') != state:
-        raise ValueError("Mismatching or missing state in params.")
-
     params = OAuth2Token(params, old_scope=scope)
     validate_token_parameters(params)
     return params
