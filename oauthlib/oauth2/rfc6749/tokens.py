@@ -328,15 +328,6 @@ class BearerToken(TokenBase):
         token.update(request.extra_credentials or {})
         return OAuth2Token(token)
 
-    def validate_request(self, request):
-        """
-        :param request: OAuthlib request.
-        :type request: oauthlib.common.Request
-        """
-        token = get_token_from_header(request)
-        return self.request_validator.validate_bearer_token(
-            token, request.scopes, request)
-
     def estimate_type(self, request):
         """
         :param request: OAuthlib request.
