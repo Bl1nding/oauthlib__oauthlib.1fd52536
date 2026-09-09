@@ -100,7 +100,6 @@ class RequestTokenEndpoint(BaseEndpoint):
             valid, processed_request = self.validate_request_token_request(
                 request)
             if valid:
-                token = self.create_request_token(request, credentials or {})
                 return resp_headers, token, 200
             else:
                 return {}, None, 401
