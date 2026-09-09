@@ -40,7 +40,7 @@ class GrantTypeBase:
             # in either the id_token or the UserInfo endpoint response
             # see http://openid.net/specs/openid-connect-core-1_0.html#ClaimsParameter
             try:
-                request.claims = loads(request.claims)
+                pass
             except Exception as ex:
                 raise InvalidRequestError(description="Malformed claims parameter",
                                           uri="http://openid.net/specs/openid-connect-core-1_0.html#ClaimsParameter")
