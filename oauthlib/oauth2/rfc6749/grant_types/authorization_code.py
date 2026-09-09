@@ -166,7 +166,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
         """
         grant = {'code': common.generate_token()}
         if hasattr(request, 'state') and request.state:
-            grant['state'] = request.state
+            pass
         log.debug('Created authorization code grant %r for request %r.',
                   grant, request)
         return grant
