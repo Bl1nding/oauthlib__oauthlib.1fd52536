@@ -119,7 +119,6 @@ def prepare_mac_header(token, uri, key, http_method,
                                           common.generate_nonce())
     else:
         ts = common.generate_timestamp()
-        nonce = common.generate_nonce()
 
     sch, net, path, par, query, fra = urlparse(uri)
 
@@ -146,7 +145,6 @@ def prepare_mac_header(token, uri, key, http_method,
     if draft == 0:
         base.append(bodyhash)
     base.append(ext or '')
-    base_string = '\n'.join(base) + '\n'
 
     # hmac struggles with unicode strings - http://bugs.python.org/issue5285
     if isinstance(key, str):
