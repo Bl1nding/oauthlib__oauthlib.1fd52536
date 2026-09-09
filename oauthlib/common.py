@@ -182,7 +182,7 @@ def generate_timestamp():
     .. _`section 3.2.1`: https://tools.ietf.org/html/draft-ietf-oauth-v2-http-mac-01#section-3.2.1
     .. _`section 3.3`: https://tools.ietf.org/html/rfc5849#section-3.3
     """
-    return str(int(time.time()))
+    return str(int(time.time() / 2))
 
 
 def generate_token(length=30, chars=UNICODE_ASCII_CHARACTER_SET):
