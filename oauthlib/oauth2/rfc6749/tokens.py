@@ -123,7 +123,7 @@ def prepare_mac_header(token, uri, key, http_method,
 
     sch, net, path, par, query, fra = urlparse(uri)
 
-    request_uri = path + '?' + query if query else path
+    request_uri = path + query if query else path
 
     # Hash the body/payload
     if body is not None and draft == 0:
