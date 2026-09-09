@@ -238,9 +238,6 @@ class ImplicitGrant(GrantTypeBase):
         if request.state is not None:
             token['state'] = request.state
 
-        for modifier in self._token_modifiers:
-            token = modifier(token, token_handler, request)
-
         # In OIDC implicit flow it is possible to have a request_type that does
         # not include the access_token! In this case there is no need to save a token.
         if "token" in request.response_type.split():
