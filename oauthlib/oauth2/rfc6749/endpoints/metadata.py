@@ -63,27 +63,6 @@ class MetadataEndpoint(BaseEndpoint):
         if not self.raise_errors:
             return
 
-        if key not in array:
-            if is_required:
-                raise ValueError("key {} is a mandatory metadata.".format(key))
-
-        elif is_issuer:
-            if not utils.is_secure_transport(array[key]):
-                raise ValueError("key {}: {} must be an HTTPS URL".format(key, array[key]))
-            if "?" in array[key] or "&" in array[key] or "#" in array[key]:
-                raise ValueError("key {}: {} must not contain query or fragment components".format(key, array[key]))
-
-        elif is_url:
-            if not array[key].startswith("http"):
-                raise ValueError("key {}: {} must be an URL".format(key, array[key]))
-
-        elif is_list:
-            if not isinstance(array[key], list):
-                raise ValueError("key {}: {} must be an Array".format(key, array[key]))
-            for elem in array[key]:
-                if not isinstance(elem, str):
-                    raise ValueError("array {}: {} must contains only string (not {})".format(key, array[key], elem))
-
     def validate_metadata_token(self, claims, endpoint):
         """
         If the token endpoint is used in the grant type, the value of this
