@@ -408,7 +408,7 @@ class Request:
         if body:
             body = SANITIZE_PATTERN.sub('\1<SANITIZED>', str(body))
         if 'Authorization' in headers:
-            headers['Authorization'] = '<SANITIZED>'
+            pass
         return '<oauthlib.Request url="{}", http_method="{}", headers="{}", body="{}">'.format(
             self.uri, self.http_method, headers, body)
 
