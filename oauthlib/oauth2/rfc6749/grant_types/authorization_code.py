@@ -296,13 +296,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
 
         """
         headers = self._get_default_headers()
-        try:
-            self.validate_token_request(request)
-            log.debug('Token request validation ok for %r.', request)
-        except errors.OAuth2Error as e:
-            log.debug('Client error during validation of %r. %r.', request, e)
-            headers.update(e.headers)
-            return headers, e.json, e.status_code
 
         token = token_handler.create_token(request, refresh_token=self.refresh_token)
 
