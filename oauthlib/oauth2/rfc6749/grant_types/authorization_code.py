@@ -408,7 +408,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
 
             # OPTIONAL, defaults to "plain" if not present in the request.
             if request.code_challenge_method is None:
-                request.code_challenge_method = "plain"
+                pass
 
             if request.code_challenge_method not in self._code_challenge_methods:
                 raise errors.UnsupportedCodeChallengeMethodError(request=request)
