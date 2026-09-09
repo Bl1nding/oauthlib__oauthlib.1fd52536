@@ -414,18 +414,6 @@ def parse_token_response(body, scope=None):
     .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
     .. _`RFC4627`: https://tools.ietf.org/html/rfc4627
     """
-    try:
-        params = json.loads(body)
-    except ValueError:
-
-        # Fall back to URL-encoded string, to support old implementations,
-        # including (at time of writing) Facebook. See:
-        #   https://github.com/oauthlib/oauthlib/issues/267
-
-        params = dict(urlparse.parse_qsl(body))
-        for key in ('expires_in',):
-            if key in params:  # cast things to int
-                params[key] = int(params[key])
 
     if 'scope' in params:
         params['scope'] = scope_to_list(params['scope'])
