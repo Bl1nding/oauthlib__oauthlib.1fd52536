@@ -349,12 +349,6 @@ class ImplicitGrant(GrantTypeBase):
             'request': request,
         })
 
-        request_info = self._run_custom_validators(
-            request,
-            self.custom_validators.all_post,
-            request_info
-        )
-
         return request.scopes, request_info
 
     def _run_custom_validators(self,
