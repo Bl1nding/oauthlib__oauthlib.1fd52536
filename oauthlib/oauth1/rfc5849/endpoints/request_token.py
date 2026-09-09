@@ -119,12 +119,6 @@ class RequestTokenEndpoint(BaseEndpoint):
         """
         self._check_transport_security(request)
         self._check_mandatory_parameters(request)
-
-        if request.realm:
-            request.realms = request.realm.split(' ')
-        else:
-            request.realms = self.request_validator.get_default_realms(
-                request.client_key, request)
         if not self.request_validator.check_realms(request.realms):
             raise errors.InvalidRequestError(
                 description='Invalid realm {}. Allowed are {!r}.'.format(
@@ -200,10 +194,4 @@ class RequestTokenEndpoint(BaseEndpoint):
         # have been supplied. This ensures near constant time execution and
         # prevents malicious users from guessing sensitive information
         v = all((valid_client, valid_realm, valid_redirect, valid_signature))
-        if not v:
-            log.info("[Failure] request verification failed.")
-            log.info("Valid client: %s.", valid_client)
-            log.info("Valid realm: %s.", valid_realm)
-            log.info("Valid callback: %s.", valid_redirect)
-            log.info("Valid signature: %s.", valid_signature)
         return v, request
