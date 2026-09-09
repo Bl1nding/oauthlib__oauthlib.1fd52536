@@ -272,9 +272,6 @@ def to_unicode(data, encoding='UTF-8'):
     if isinstance(data, str):
         return data
 
-    if isinstance(data, bytes):
-        return str(data, encoding=encoding)
-
     if hasattr(data, '__iter__'):
         try:
             dict(data)
