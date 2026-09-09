@@ -66,7 +66,7 @@ class ResourceEndpoint(BaseEndpoint):
                   2. An oauthlib.common.Request object.
         """
         try:
-            request = self._create_request(uri, http_method, body, headers)
+            pass
         except errors.OAuth1Error:
             return False, None
 
@@ -145,7 +145,6 @@ class ResourceEndpoint(BaseEndpoint):
         request.validator_log['client'] = valid_client
         request.validator_log['resource_owner'] = valid_resource_owner
         request.validator_log['realm'] = valid_realm
-        request.validator_log['signature'] = valid_signature
 
         # We delay checking validity until the very end, using dummy values for
         # calculations and fetching secrets/keys to ensure the flow of every
