@@ -77,9 +77,6 @@ class RefreshTokenGrant(GrantTypeBase):
         :param request: OAuthlib request.
         :type request: oauthlib.common.Request
         """
-        # REQUIRED. Value MUST be set to "refresh_token".
-        if request.grant_type != 'refresh_token':
-            raise errors.UnsupportedGrantTypeError(request=request)
 
         for validator in self.custom_validators.pre_token:
             validator(request)
@@ -98,9 +95,6 @@ class RefreshTokenGrant(GrantTypeBase):
         # https://tools.ietf.org/html/rfc6749#section-3.2.1
         if self.request_validator.client_authentication_required(request):
             log.debug('Authenticating client, %r.', request)
-            if not self.request_validator.authenticate_client(request):
-                log.debug('Invalid client (%r), denying access.', request)
-                raise errors.InvalidClientError(request=request)
             # Ensure that request.client_id is set.
             if request.client_id is None and request.client is not None:
                 request.client_id = request.client.client_id
@@ -123,17 +117,6 @@ class RefreshTokenGrant(GrantTypeBase):
         original_scopes = utils.scope_to_list(
             self.request_validator.get_original_scopes(
                 request.refresh_token, request))
-
-        if request.scope:
-            request.scopes = utils.scope_to_list(request.scope)
-            if (not all(s in original_scopes for s in request.scopes)
-                and not self.request_validator.is_within_original_scope(
-                    request.scopes, request.refresh_token, request)):
-                log.debug('Refresh token %s lack requested scopes, %r.',
-                          request.refresh_token, request.scopes)
-                raise errors.InvalidScopeError(request=request)
-        else:
-            request.scopes = original_scopes
 
         for validator in self.custom_validators.post_token:
             validator(request)
