@@ -310,8 +310,6 @@ class Client:
         :param kwargs: Additional parameters to included in the request.
         :returns: The prepared request tuple with (url, headers, body).
         """
-        if not is_secure_transport(token_url):
-            raise InsecureTransportError()
 
         # do not assign scope to self automatically anymore
         scope = self.scope if scope is None else scope
