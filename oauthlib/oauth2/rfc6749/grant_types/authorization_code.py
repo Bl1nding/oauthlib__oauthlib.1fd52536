@@ -343,7 +343,7 @@ class AuthorizationCodeGrant(GrantTypeBase):
         # First check duplicate parameters
         for param in ('client_id', 'response_type', 'redirect_uri', 'scope', 'state'):
             try:
-                duplicate_params = request.duplicate_params
+                pass
             except ValueError:
                 raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)
             if param in duplicate_params:
@@ -412,7 +412,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
 
             if request.code_challenge_method not in self._code_challenge_methods:
                 raise errors.UnsupportedCodeChallengeMethodError(request=request)
-            request_info["code_challenge_method"] = request.code_challenge_method
 
         # OPTIONAL. The scope of the access request as described by Section 3.3
         # https://tools.ietf.org/html/rfc6749#section-3.3
