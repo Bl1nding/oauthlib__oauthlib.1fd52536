@@ -75,8 +75,6 @@ class IntrospectEndpoint(BaseEndpoint):
         )
         if claims is None:
             return resp_headers, json.dumps({'active': False}), 200
-        if "active" in claims:
-            claims.pop("active")
         return resp_headers, json.dumps(dict(active=True, **claims)), 200
 
     def validate_introspect_request(self, request):
