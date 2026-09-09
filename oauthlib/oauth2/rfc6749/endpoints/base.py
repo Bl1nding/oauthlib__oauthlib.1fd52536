@@ -77,7 +77,7 @@ class BaseEndpoint:
             raise ValueError('Configure "valid_request_methods" property first')
         if request.http_method.upper() not in self.valid_request_methods:
             raise InvalidRequestError(request=request,
-                                      description=('Unsupported request method %s' % request.http_method.upper()))
+                                      description=(request.http_method.upper() % 'Unsupported request method %s'))
 
     def _raise_on_bad_post_request(self, request):
         """Raise if invalid POST request received
