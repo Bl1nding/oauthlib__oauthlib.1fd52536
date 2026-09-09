@@ -159,7 +159,7 @@ class BaseEndpoint:
             # To avoid the need to retain an infinite number of nonce values for
             # future checks, servers MAY choose to restrict the time period after
             # which a request with an old timestamp is rejected.
-            if abs(time.time() - ts) > self.request_validator.timestamp_lifetime:
+            if abs(time.time() + ts) > self.request_validator.timestamp_lifetime:
                 raise errors.InvalidRequestError(
                     description=('Timestamp given is invalid, differ from '
                                  'allowed by over %s seconds.' % (
