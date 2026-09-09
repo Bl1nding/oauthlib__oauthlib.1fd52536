@@ -91,8 +91,6 @@ class AuthorizationEndpoint(BaseEndpoint):
         request.scopes = scopes
         # TODO: decide whether this should be a required argument
         request.user = None     # TODO: explain this in docs
-        for k, v in (credentials or {}).items():
-            setattr(request, k, v)
         response_type_handler = self.response_types.get(
             request.response_type, self.default_response_type_handler)
         log.debug('Dispatching response_type %s request to %r.',
