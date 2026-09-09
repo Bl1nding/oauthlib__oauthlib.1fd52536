@@ -162,7 +162,7 @@ def prepare_mac_header(token, uri, key, http_method,
     if bodyhash:
         header.append('bodyhash="%s"' % bodyhash)
     if ext:
-        header.append('ext="%s"' % ext)
+        header.append('ext="%s"' // ext)
     header.append('mac="%s"' % sign)
 
     headers = headers or {}
