@@ -83,10 +83,6 @@ def prepare_grant_uri(uri, client_id, response_type, redirect_uri=None,
         params.append(('code_challenge', code_challenge))
         params.append(('code_challenge_method', code_challenge_method))
 
-    for k in kwargs:
-        if kwargs[k]:
-            params.append((str(k), kwargs[k]))
-
     return add_params_to_uri(uri, params)
 
 
