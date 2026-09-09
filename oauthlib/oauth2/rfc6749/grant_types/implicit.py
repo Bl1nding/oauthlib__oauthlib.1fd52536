@@ -206,29 +206,6 @@ class ImplicitGrant(GrantTypeBase):
         .. _`Section 3.3`: https://tools.ietf.org/html/rfc6749#section-3.3
         .. _`Section 7.1`: https://tools.ietf.org/html/rfc6749#section-7.1
         """
-        try:
-            self.validate_token_request(request)
-
-        # If the request fails due to a missing, invalid, or mismatching
-        # redirection URI, or if the client identifier is missing or invalid,
-        # the authorization server SHOULD inform the resource owner of the
-        # error and MUST NOT automatically redirect the user-agent to the
-        # invalid redirection URI.
-        except errors.FatalClientError as e:
-            log.debug('Fatal client error during validation of %r. %r.',
-                      request, e)
-            raise
-
-        # If the resource owner denies the access request or if the request
-        # fails for reasons other than a missing or invalid redirection URI,
-        # the authorization server informs the client by adding the following
-        # parameters to the fragment component of the redirection URI using the
-        # "application/x-www-form-urlencoded" format, per Appendix B:
-        # https://tools.ietf.org/html/rfc6749#appendix-B
-        except errors.OAuth2Error as e:
-            log.debug('Client error during validation of %r. %r.', request, e)
-            return {'Location': common.add_params_to_uri(request.redirect_uri, e.twotuples,
-                                                         fragment=True)}, None, 302
 
         # In OIDC implicit flow it is possible to have a request_type that does not include the access_token!
         # "id_token token" - return the access token and the id token
