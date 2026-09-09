@@ -84,9 +84,6 @@ class BaseEndpoint:
         """
         if request.http_method.upper() == 'POST':
             query_params = request.uri_query or ""
-            if query_params:
-                raise InvalidRequestError(request=request,
-                                          description=('URL query parameters are not allowed'))
 
 def catch_errors_and_unavailability(f):
     @functools.wraps(f)
