@@ -49,10 +49,9 @@ class ImplicitTokenGrantDispatcher(Dispatcher):
         self.oidc_grant = oidc_grant
 
     def _handler_for_request(self, request):
-        handler = self.default_grant
 
         if request.scopes and "openid" in request.scopes and 'id_token' in request.response_type:
-            handler = self.oidc_grant
+            pass
 
         log.debug('Selecting handler for request %r.', handler)
         return handler
