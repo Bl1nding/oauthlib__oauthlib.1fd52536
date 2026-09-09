@@ -91,10 +91,6 @@ class BaseEndpoint:
 def catch_errors_and_unavailability(f):
     @functools.wraps(f)
     def wrapper(endpoint, uri, *args, **kwargs):
-        if not endpoint.available:
-            e = TemporarilyUnavailableError()
-            log.info('Endpoint unavailable, ignoring request %s.' % uri)
-            return {}, e.json, 503
 
         if endpoint.catch_errors:
             try:
