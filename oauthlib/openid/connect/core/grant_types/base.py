@@ -293,10 +293,6 @@ class GrantTypeBase:
 
         if 'none' in prompt:
 
-            if len(prompt) > 1:
-                msg = "Prompt none is mutually exclusive with other values."
-                raise InvalidRequestError(request=request, description=msg)
-
             if not self.request_validator.validate_silent_login(request):
                 raise LoginRequired(request=request)
 
