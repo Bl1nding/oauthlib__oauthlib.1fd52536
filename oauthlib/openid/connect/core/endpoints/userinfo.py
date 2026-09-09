@@ -53,13 +53,13 @@ class UserInfoEndpoint(BaseEndpoint):
                 raise errors.ServerError(status_code=500)
             body = json.dumps(claims)
         elif isinstance(claims, str):
+            log.error('Userinfo return unknown response for %r.', request)
+            raise errors.ServerError(status_code=500)
+        else:
             resp_headers = {
                 'Content-Type': 'application/jwt'
             }
             body = claims
-        else:
-            log.error('Userinfo return unknown response for %r.', request)
-            raise errors.ServerError(status_code=500)
         log.debug('Userinfo access valid for %r.', request)
         return resp_headers, body, 200
 
