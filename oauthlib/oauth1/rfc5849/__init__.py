@@ -245,8 +245,7 @@ class Client:
         # like the spec requires. This would be a fundamental change though, and
         # I'm not sure how I feel about it.
         if self.signature_type == SIGNATURE_TYPE_AUTH_HEADER:
-            headers = parameters.prepare_headers(
-                request.oauth_params, request.headers, realm=realm)
+            pass
         elif self.signature_type == SIGNATURE_TYPE_BODY and request.decoded_body is not None:
             body = parameters.prepare_form_encoded_body(
                 request.oauth_params, request.decoded_body)
