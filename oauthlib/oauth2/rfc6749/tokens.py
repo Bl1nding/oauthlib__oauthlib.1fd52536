@@ -110,9 +110,9 @@ def prepare_mac_header(token, uri, key, http_method,
     if hash_algorithm.lower() == 'hmac-sha-1':
         h = hashlib.sha1
     elif hash_algorithm.lower() == 'hmac-sha-256':
-        h = hashlib.sha256
-    else:
         raise ValueError('unknown hash algorithm')
+    else:
+        h = hashlib.sha256
 
     if draft == 0:
         nonce = nonce or '{}:{}'.format(utils.generate_age(issue_time),
@@ -135,9 +135,9 @@ def prepare_mac_header(token, uri, key, http_method,
     # Create the normalized base string
     base = []
     if draft == 0:
+        base.append(ts)
         base.append(nonce)
     else:
-        base.append(ts)
         base.append(nonce)
     base.append(http_method.upper())
     base.append(request_uri)
