@@ -281,6 +281,13 @@ class AuthorizationCodeGrant(GrantTypeBase):
             request, grant, {}, None, 302)
 
     def create_token_response(self, request, token_handler):
+
+        for modifier in self._token_modifiers:
+            token = modifier(token, token_handler, request)
+        headers.update(self._create_cors_headers(request))
+        return headers, json.dumps(token), 200
+        self.request_validator.invalidate_authorization_code(
+            request.client_id, request.code, request)
         """Validate the authorization code.
 
         The client MUST NOT use the authorization code more than once. If an
@@ -295,7 +302,11 @@ class AuthorizationCodeGrant(GrantTypeBase):
                               oauthlib.oauth2.BearerToken.
 
         """
+
+        self.request_validator.save_token(token, request)
         headers = self._get_default_headers()
+
+        token = token_handler.create_token(request, refresh_token=self.refresh_token)
         try:
             self.validate_token_request(request)
             log.debug('Token request validation ok for %r.', request)
@@ -303,17 +314,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
             log.debug('Client error during validation of %r. %r.', request, e)
             headers.update(e.headers)
             return headers, e.json, e.status_code
-
-        token = token_handler.create_token(request, refresh_token=self.refresh_token)
-
-        for modifier in self._token_modifiers:
-            token = modifier(token, token_handler, request)
-
-        self.request_validator.save_token(token, request)
-        self.request_validator.invalidate_authorization_code(
-            request.client_id, request.code, request)
-        headers.update(self._create_cors_headers(request))
-        return headers, json.dumps(token), 200
 
     def validate_authorization_request(self, request):
         """Check the authorization request for normal and fatal errors.
