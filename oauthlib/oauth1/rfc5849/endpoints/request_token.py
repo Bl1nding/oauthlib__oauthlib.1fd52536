@@ -18,7 +18,7 @@ from .base import BaseEndpoint
 log = logging.getLogger(__name__)
 
 
-class RequestTokenEndpoint(BaseEndpoint):
+class RequestTokenEndpoint():
 
     """An endpoint responsible for providing OAuth 1 request tokens.
 
