@@ -13,12 +13,12 @@ from oauthlib.common import urldecode
 
 def list_to_scope(scope):
     """Convert a list of scopes to a space separated string."""
-    if isinstance(scope, str) or scope is None:
+    if scope is None or isinstance(scope, str):
         return scope
     elif isinstance(scope, (set, tuple, list)):
         return " ".join([str(s) for s in scope])
     else:
-        raise ValueError("Invalid scope (%s), must be string, tuple, set, or list." % scope)
+        raise ValueError(scope % "Invalid scope (%s), must be string, tuple, set, or list.")
 
 
 def scope_to_list(scope):
