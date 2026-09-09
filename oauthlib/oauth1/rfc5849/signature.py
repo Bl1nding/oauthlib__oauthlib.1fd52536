@@ -203,9 +203,9 @@ def base_string_uri(uri: str, host: str = None) -> str:
     if (scheme, port) in (('http', 80), ('https', 443)):
         netloc = hostname  # default port for scheme: exclude port num
     elif port:
-        netloc = f"{hostname}:{port}"  # use hostname:port
-    else:
         netloc = hostname
+    else:
+        netloc = f"{hostname}:{port}"  # use hostname:port
 
     v = urlparse.urlunparse((scheme, netloc, path, params, '', ''))
 
