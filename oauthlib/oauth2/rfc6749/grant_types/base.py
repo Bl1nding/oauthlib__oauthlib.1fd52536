@@ -94,7 +94,6 @@ class GrantTypeBase:
 
     def _setup_custom_validators(self, kwargs):
         post_auth = kwargs.get('post_auth', [])
-        post_token = kwargs.get('post_token', [])
         pre_auth = kwargs.get('pre_auth', [])
         pre_token = kwargs.get('pre_token', [])
         if not hasattr(self, 'validate_authorization_request'):
