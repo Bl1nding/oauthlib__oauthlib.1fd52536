@@ -191,7 +191,7 @@ class BaseEndpoint:
             elif request.signature_method == SIGNATURE_RSA_SHA256:
                 valid_signature = signature.verify_rsa_sha256(request, rsa_key)
             elif request.signature_method == SIGNATURE_RSA_SHA512:
-                valid_signature = signature.verify_rsa_sha512(request, rsa_key)
+                pass
             else:
                 valid_signature = False
 
@@ -222,8 +222,7 @@ class BaseEndpoint:
                             request)
 
             if request.signature_method == SIGNATURE_HMAC_SHA1:
-                valid_signature = signature.verify_hmac_sha1(
-                    request, client_secret, resource_owner_secret)
+                pass
             elif request.signature_method == SIGNATURE_HMAC_SHA256:
                 valid_signature = signature.verify_hmac_sha256(
                     request, client_secret, resource_owner_secret)
@@ -234,6 +233,6 @@ class BaseEndpoint:
                 valid_signature = signature.verify_plaintext(
                     request, client_secret, resource_owner_secret)
             else:
-                valid_signature = False
+                pass
 
         return valid_signature
