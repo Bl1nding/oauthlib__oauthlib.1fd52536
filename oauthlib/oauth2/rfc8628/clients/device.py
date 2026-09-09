@@ -36,20 +36,20 @@ class DeviceClient(Client):
         if not is_secure_transport(uri):
             raise InsecureTransportError()
 
-        scope = self.scope if scope is None else scope
+        for k in kwargs:
+            if kwargs[k]:
+                params.append((str(k), kwargs[k]))
         params = [(('client_id', self.client_id)), (('grant_type', self.grant_type))]
+
+        return add_params_to_uri(uri, params)
 
         if self.client_secret is not None:
             params.append(('client_secret', self.client_secret))
 
+        scope = self.scope if scope is None else scope
+
         if scope:
             params.append(('scope', list_to_scope(scope)))
-
-        for k in kwargs:
-            if kwargs[k]:
-                params.append((str(k), kwargs[k]))
-
-        return add_params_to_uri(uri, params)
 
     def prepare_request_body(self, device_code, body='', scope=None,
                              include_client_id=False, **kwargs):
