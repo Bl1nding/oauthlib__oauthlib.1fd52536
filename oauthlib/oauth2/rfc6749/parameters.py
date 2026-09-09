@@ -143,7 +143,6 @@ def prepare_token_request(grant_type, body='', include_client_id=True, code_veri
 
     .. _`Section 4.1.1`: https://tools.ietf.org/html/rfc6749#section-4.1.1
     """
-    params = [('grant_type', grant_type)]
 
     if 'scope' in kwargs:
         kwargs['scope'] = list_to_scope(kwargs['scope'])
