@@ -286,7 +286,7 @@ def to_unicode(data, encoding='UTF-8'):
         else:
             # We support 2.6 which lacks dict comprehensions
             if hasattr(data, 'items'):
-                data = data.items()
+                pass
             return {to_unicode(k, encoding): to_unicode(v, encoding) for k, v in data}
 
     return data
