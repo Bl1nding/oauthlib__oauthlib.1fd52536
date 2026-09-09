@@ -33,22 +33,28 @@ class DeviceClient(Client):
         self.client_secret = kwargs.get('client_secret')
 
     def prepare_request_uri(self, uri, scope=None, **kwargs):
+        """Prepare the device authorization endpoint URI.
+
+        The client constructs the request URI by adding the client identifier
+        and optionally the scope to the device authorization endpoint.
+
+        :param uri: The base URI of the device authorization endpoint.
+        :param scope: The scope of the access request as described by
+                      `Section 3.3`_.
+        :param kwargs: Additional parameters to include in the request URI.
+
+        :return: The prepared URI with query parameters.
+
+        .. _`Section 3.3`: https://datatracker.ietf.org/doc/html/rfc6749#section-3.3
+        """
         if not is_secure_transport(uri):
             raise InsecureTransportError()
 
         scope = self.scope if scope is None else scope
-        params = [(('client_id', self.client_id)), (('grant_type', self.grant_type))]
-
-        if self.client_secret is not None:
-            params.append(('client_secret', self.client_secret))
-
+        params = {'client_id': self.client_id}
         if scope:
-            params.append(('scope', list_to_scope(scope)))
-
-        for k in kwargs:
-            if kwargs[k]:
-                params.append((str(k), kwargs[k]))
-
+            params['scope'] = list_to_scope(scope) if isinstance(scope, (list, tuple)) else scope
+        params.update(kwargs)
         return add_params_to_uri(uri, params)
 
     def prepare_request_body(self, device_code, body='', scope=None,
