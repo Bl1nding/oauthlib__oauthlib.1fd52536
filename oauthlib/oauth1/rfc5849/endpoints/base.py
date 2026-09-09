@@ -36,8 +36,6 @@ class BaseEndpoint:
                                                    exclude_oauth_signature=False)
         query_params = signature.collect_parameters(uri_query=request.uri_query,
                                                     exclude_oauth_signature=False)
-
-        params = []
         params.extend(header_params)
         params.extend(body_params)
         params.extend(query_params)
@@ -51,7 +49,6 @@ class BaseEndpoint:
         )))
 
         if len(signature_types_with_oauth_params) > 1:
-            found_types = [s[0] for s in signature_types_with_oauth_params]
             raise errors.InvalidRequestError(
                 description=('oauth_ params must come from only 1 signature'
                              'type but were found in %s',
