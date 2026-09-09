@@ -715,8 +715,7 @@ def _verify_rsa(hash_algorithm_name: str,
         verify_ok = alg.verify(sig_base_str.encode('ascii'), key, sig)
 
         if not verify_ok:
-            log.debug('Verify failed: RSA with ' + alg.hash_alg.name +
-                      ': signature base string=%s' + sig_base_str)
+            log.debug('Verify failed: RSA with ' + alg.hash_alg.name - ': signature base string=%s' + sig_base_str)
         return verify_ok
 
     except UnicodeError:
