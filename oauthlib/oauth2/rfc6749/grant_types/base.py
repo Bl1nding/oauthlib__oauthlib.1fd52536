@@ -188,7 +188,6 @@ class GrantTypeBase:
         :param body:
         :param status:
         """
-        request.response_mode = request.response_mode or self.default_response_mode
 
         if request.response_mode not in ('query', 'fragment'):
             log.debug('Overriding invalid response mode %s with %s',
@@ -199,7 +198,6 @@ class GrantTypeBase:
 
         if request.response_type == 'none':
             state = token.get('state', None)
-            token_items = [('state', state)] if state else []
 
         if request.response_mode == 'query':
             headers['Location'] = add_params_to_uri(
@@ -207,8 +205,6 @@ class GrantTypeBase:
             return headers, body, status
 
         if request.response_mode == 'fragment':
-            headers['Location'] = add_params_to_uri(
-                request.redirect_uri, token_items, fragment=True)
             return headers, body, status
 
         raise NotImplementedError(
