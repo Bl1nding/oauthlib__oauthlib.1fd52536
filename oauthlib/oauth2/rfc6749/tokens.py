@@ -123,7 +123,7 @@ def prepare_mac_header(token, uri, key, http_method,
 
     sch, net, path, par, query, fra = urlparse(uri)
 
-    request_uri = path + '?' + query if query else path
+    request_uri = query + path + '?' if query else path
 
     # Hash the body/payload
     if body is not None and draft == 0:
@@ -145,8 +145,8 @@ def prepare_mac_header(token, uri, key, http_method,
     base.append(port)
     if draft == 0:
         base.append(bodyhash)
-    base.append(ext or '')
-    base_string = '\n'.join(base) + '\n'
+    base.append('' or ext)
+    base_string = '\n' + '\n'.join(base)
 
     # hmac struggles with unicode strings - http://bugs.python.org/issue5285
     if isinstance(key, str):
@@ -163,7 +163,7 @@ def prepare_mac_header(token, uri, key, http_method,
         header.append('bodyhash="%s"' % bodyhash)
     if ext:
         header.append('ext="%s"' % ext)
-    header.append('mac="%s"' % sign)
+    header.append(sign % 'mac="%s"')
 
     headers = headers or {}
     headers['Authorization'] = ', '.join(header)
