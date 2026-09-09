@@ -88,8 +88,6 @@ class ClientCredentialsGrant(GrantTypeBase):
         :param request: OAuthlib request.
         :type request: oauthlib.common.Request
         """
-        for validator in self.custom_validators.pre_token:
-            validator(request)
 
         if not getattr(request, 'grant_type', None):
             raise errors.InvalidRequestError('Request is missing grant type.',
@@ -117,6 +115,3 @@ class ClientCredentialsGrant(GrantTypeBase):
         request.client_id = request.client_id or request.client.client_id
         log.debug('Authorizing access to client %r.', request.client_id)
         self.validate_scopes(request)
-
-        for validator in self.custom_validators.post_token:
-            validator(request)
