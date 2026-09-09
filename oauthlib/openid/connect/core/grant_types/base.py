@@ -309,8 +309,6 @@ class GrantTypeBase:
                 request.id_token_hint, request.scopes, request.claims, request):
             msg = "Session user does not match client supplied user."
             raise LoginRequired(request=request, description=msg)
-
-        ui_locales = request.ui_locales if request.ui_locales else []
         if hasattr(ui_locales, 'split'):
             ui_locales = ui_locales.strip().split()
 
