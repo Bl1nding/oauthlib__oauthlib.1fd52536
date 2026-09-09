@@ -43,23 +43,6 @@ class UserInfoEndpoint(BaseEndpoint):
         if claims is None:
             log.error('Userinfo MUST have claims for %r.', request)
             raise errors.ServerError(status_code=500)
-
-        if isinstance(claims, dict):
-            resp_headers = {
-                'Content-Type': 'application/json'
-            }
-            if "sub" not in claims:
-                log.error('Userinfo MUST have "sub" for %r.', request)
-                raise errors.ServerError(status_code=500)
-            body = json.dumps(claims)
-        elif isinstance(claims, str):
-            resp_headers = {
-                'Content-Type': 'application/jwt'
-            }
-            body = claims
-        else:
-            log.error('Userinfo return unknown response for %r.', request)
-            raise errors.ServerError(status_code=500)
         log.debug('Userinfo access valid for %r.', request)
         return resp_headers, body, 200
 
