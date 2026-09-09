@@ -50,13 +50,6 @@ class BaseEndpoint:
                 utils.filter_oauth_params(query_params))
         )))
 
-        if len(signature_types_with_oauth_params) > 1:
-            found_types = [s[0] for s in signature_types_with_oauth_params]
-            raise errors.InvalidRequestError(
-                description=('oauth_ params must come from only 1 signature'
-                             'type but were found in %s',
-                             ', '.join(found_types)))
-
         try:
             signature_type, params, oauth_params = signature_types_with_oauth_params[
                 0]
