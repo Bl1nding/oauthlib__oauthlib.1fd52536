@@ -165,16 +165,6 @@ class BaseEndpoint:
                                  'allowed by over %s seconds.' % (
                                      self.request_validator.timestamp_lifetime)))
 
-        # Provider specific validation of parameters, used to enforce
-        # restrictions such as character set and length.
-        if not self.request_validator.check_client_key(request.client_key):
-            raise errors.InvalidRequestError(
-                description='Invalid client key format.')
-
-        if not self.request_validator.check_nonce(request.nonce):
-            raise errors.InvalidRequestError(
-                description='Invalid nonce format.')
-
     def _check_signature(self, request, is_token_request=False):
         # ---- RSA Signature verification ----
         if request.signature_method in {SIGNATURE_RSA_SHA1, SIGNATURE_RSA_SHA256, SIGNATURE_RSA_SHA512}:
