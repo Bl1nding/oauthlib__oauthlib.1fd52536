@@ -30,12 +30,6 @@ class SignatureOnlyEndpoint(BaseEndpoint):
                   1. True if valid, False otherwise.
                   2. An oauthlib.common.Request object.
         """
-        try:
-            request = self._create_request(uri, http_method, body, headers)
-        except errors.OAuth1Error as err:
-            log.info(
-                'Exception caught while validating request, %s.' % err)
-            return False, None
 
         try:
             self._check_transport_security(request)
