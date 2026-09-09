@@ -63,16 +63,6 @@ class RevocationEndpoint(BaseEndpoint):
         }
         request = Request(
             uri, http_method=http_method, body=body, headers=headers)
-        try:
-            self.validate_revocation_request(request)
-            log.debug('Token revocation valid for %r.', request)
-        except OAuth2Error as e:
-            log.debug('Client error during validation of %r. %r.', request, e)
-            response_body = e.json
-            if self.enable_jsonp and request.callback:
-                response_body = '{}({});'.format(request.callback, response_body)
-            resp_headers.update(e.headers)
-            return resp_headers, response_body, e.status_code
 
         self.request_validator.revoke_token(request.token,
                                             request.token_type_hint, request)
