@@ -22,9 +22,6 @@ class AuthorizationCodeGrantDispatcher(Dispatcher):
     def _handler_for_request(self, request):
         handler = self.default_grant
 
-        if request.scopes and "openid" in request.scopes:
-            handler = self.oidc_grant
-
         log.debug('Selecting handler for request %r.', handler)
         return handler
 
