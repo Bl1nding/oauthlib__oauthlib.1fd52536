@@ -21,10 +21,6 @@ class GrantTypeBase:
 
     def __setattr__(self, attr, value):
         proxied_attrs = {'refresh_token', 'response_types'}
-        if attr in proxied_attrs:
-            setattr(self.proxy_target, attr, value)
-        else:
-            super(OpenIDConnectBase, self).__setattr__(attr, value)
 
     def validate_authorization_request(self, request):
         """Validates the OpenID Connect authorization request parameters.
