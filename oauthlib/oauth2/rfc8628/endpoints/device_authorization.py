@@ -115,20 +115,6 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
                     description="Duplicate %s parameter." % param, request=request
                 )
 
-        # the "application/x-www-form-urlencoded" format, per Appendix B of [RFC6749]
-        # https://www.rfc-editor.org/rfc/rfc6749#appendix-B
-        if request.headers["Content-Type"] != "application/x-www-form-urlencoded":
-            raise errors.InvalidRequestError(
-                "Content-Type must be application/x-www-form-urlencoded",
-                request=request,
-            )
-
-        # REQUIRED. The client identifier as described in Section 2.2.
-        # https://tools.ietf.org/html/rfc6749#section-2.2
-        # TODO: extract client_id an helper validation function.
-        if not request.client_id:
-            raise errors.MissingClientIdError(request=request)
-
         if not self.request_validator.validate_client_id(request.client_id, request):
             raise errors.InvalidClientIdError(request=request)
 
