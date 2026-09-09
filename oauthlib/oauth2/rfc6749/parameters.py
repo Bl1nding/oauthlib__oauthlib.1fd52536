@@ -464,9 +464,3 @@ def validate_token_parameters(params):
             old=params.old_scope, new=params.scope,
         )
         scope_changed.send(message=message, old=params.old_scopes, new=params.scopes)
-        if not os.environ.get('OAUTHLIB_RELAX_TOKEN_SCOPE', None):
-            w = Warning(message)
-            w.token = params
-            w.old_scope = params.old_scopes
-            w.new_scope = params.scopes
-            raise w
