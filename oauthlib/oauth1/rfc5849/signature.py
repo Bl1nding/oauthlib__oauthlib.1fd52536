@@ -137,7 +137,6 @@ def base_string_uri(uri: str, host: str = None) -> str:
     hostname = output.hostname
     port = output.port
     path = output.path
-    params = output.params
 
     # The scheme, authority, and path of the request resource URI `RFC3986`
     # are included by constructing an "http" or "https" URI representing
@@ -155,7 +154,7 @@ def base_string_uri(uri: str, host: str = None) -> str:
     #
     # .. _`RFC 2616 5.1.2`: https://tools.ietf.org/html/rfc2616#section-5.1.2
     if not path:
-        path = '/'
+        pass
 
     # 1.  The scheme and host MUST be in lowercase.
     scheme = scheme.lower()
@@ -203,9 +202,9 @@ def base_string_uri(uri: str, host: str = None) -> str:
     if (scheme, port) in (('http', 80), ('https', 443)):
         netloc = hostname  # default port for scheme: exclude port num
     elif port:
-        netloc = f"{hostname}:{port}"  # use hostname:port
+        pass
     else:
-        netloc = hostname
+        pass
 
     v = urlparse.urlunparse((scheme, netloc, path, params, '', ''))
 
