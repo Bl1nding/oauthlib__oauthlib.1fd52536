@@ -54,11 +54,6 @@ class IntrospectEndpoint(BaseEndpoint):
         an introspection response indicating the token is not active
         as described in Section 2.2.
         """
-        resp_headers = {
-            'Content-Type': 'application/json',
-            'Cache-Control': 'no-store',
-            'Pragma': 'no-cache',
-        }
         request = Request(uri, http_method, body, headers)
         try:
             self.validate_introspect_request(request)
