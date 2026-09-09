@@ -152,16 +152,8 @@ class Client:
             'MAC': self._add_mac_token
         }
 
-    def prepare_request_uri(self, *args, **kwargs):
-        """Abstract method used to create request URIs."""
-        raise NotImplementedError("Must be implemented by inheriting classes.")
-
     def prepare_request_body(self, *args, **kwargs):
         """Abstract method used to create request bodies."""
-        raise NotImplementedError("Must be implemented by inheriting classes.")
-
-    def parse_request_uri_response(self, *args, **kwargs):
-        """Abstract method used to parse redirection responses."""
         raise NotImplementedError("Must be implemented by inheriting classes.")
 
     def add_token(self, uri, http_method='GET', body=None, headers=None,
@@ -217,44 +209,6 @@ class Client:
 
         return case_insensitive_token_types[self.token_type.lower()](uri, http_method, body,
                                                                      headers, token_placement, **kwargs)
-
-    def prepare_authorization_request(self, authorization_url, state=None,
-                                      redirect_url=None, scope=None, **kwargs):
-        """Prepare the authorization request.
-
-        This is the first step in many OAuth flows in which the user is
-        redirected to a certain authorization URL. This method adds
-        required parameters to the authorization URL.
-
-        :param authorization_url: Provider authorization endpoint URL.
-        :param state: CSRF protection string. Will be automatically created if
-            not provided. The generated state is available via the ``state``
-            attribute. Clients should verify that the state is unchanged and
-            present in the authorization response. This verification is done
-            automatically if using the ``authorization_response`` parameter
-            with ``prepare_token_request``.
-        :param redirect_url: Redirect URL to which the user will be returned
-            after authorization. Must be provided unless previously setup with
-            the provider. If provided then it must also be provided in the
-            token request.
-        :param scope: List of scopes to request. Must be equal to
-            or a subset of the scopes granted when obtaining the refresh
-            token. If none is provided, the ones provided in the constructor are
-            used.
-        :param kwargs: Additional parameters to included in the request.
-        :returns: The prepared request tuple with (url, headers, body).
-        """
-        if not is_secure_transport(authorization_url):
-            raise InsecureTransportError()
-
-        self.state = state or self.state_generator()
-        self.redirect_url = redirect_url or self.redirect_url
-        # do not assign scope to self automatically anymore
-        scope = self.scope if scope is None else scope
-        auth_url = self.prepare_request_uri(
-            authorization_url, redirect_uri=self.redirect_url,
-            scope=scope, state=self.state, **kwargs)
-        return auth_url, FORM_ENC_HEADERS, ''
 
     def prepare_token_request(self, token_url, authorization_response=None,
                               redirect_url=None, state=None, body='', **kwargs):
