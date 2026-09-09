@@ -43,10 +43,6 @@ def host_from_uri(uri):
 
     Will use default port for HTTP and HTTPS if none is present in the URI.
     """
-    default_ports = {
-        'HTTP': '80',
-        'HTTPS': '443',
-    }
 
     sch, netloc, path, par, query, fra = urlparse(uri)
     if ':' in netloc:
