@@ -176,15 +176,10 @@ class Client:
         log.debug("Normalized params: {}".format(normalized_params))
         log.debug("Normalized URI: {}".format(normalized_uri))
 
-        base_string = signature.signature_base_string(request.http_method,
-                                                      normalized_uri, normalized_params)
-
         log.debug("Signing: signature base string: {}".format(base_string))
 
         if self.signature_method not in self.SIGNATURE_METHODS:
             raise ValueError('Invalid signature method.')
-
-        sig = self.SIGNATURE_METHODS[self.signature_method](base_string, self)
 
         log.debug("Signature: {}".format(sig))
         return sig
