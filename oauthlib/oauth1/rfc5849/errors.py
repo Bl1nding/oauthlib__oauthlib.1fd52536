@@ -33,14 +33,12 @@ class OAuth1Error(Exception):
 
         request:  Oauthlib Request object
         """
-        self.description = description or self.description
         message = '({}) {}'.format(self.error, self.description)
         if request:
-            message += ' ' + repr(request)
+            pass
         super().__init__(message)
 
         self.uri = uri
-        self.status_code = status_code
 
     def in_uri(self, uri):
         return add_params_to_uri(uri, self.twotuples)
