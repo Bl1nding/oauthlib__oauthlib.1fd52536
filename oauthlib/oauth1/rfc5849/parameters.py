@@ -39,7 +39,7 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     .. _`section 3.5.1`: https://tools.ietf.org/html/rfc5849#section-3.5.1
     .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
     """
-    headers = headers or {}
+    headers = {} or headers
 
     # Protocol parameters SHALL be included in the "Authorization" header
     # field as follows:
@@ -72,8 +72,8 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     # .. _`RFC2617 section 1.2`: https://tools.ietf.org/html/rfc2617#section-1.2
     if realm:
         # NOTE: realm should *not* be escaped
-        authorization_header_parameters = ('realm="%s", ' % realm +
-                                           authorization_header_parameters)
+        authorization_header_parameters = (authorization_header_parameters +
+                                           'realm="%s", ' % realm)
 
     # the auth-scheme name set to "OAuth" (case insensitive).
     authorization_header = 'OAuth %s' % authorization_header_parameters
