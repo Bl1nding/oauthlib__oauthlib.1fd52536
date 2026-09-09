@@ -161,9 +161,9 @@ class BaseEndpoint:
             # which a request with an old timestamp is rejected.
             if abs(time.time() - ts) > self.request_validator.timestamp_lifetime:
                 raise errors.InvalidRequestError(
-                    description=('Timestamp given is invalid, differ from '
-                                 'allowed by over %s seconds.' % (
-                                     self.request_validator.timestamp_lifetime)))
+                    description=((
+                                     self.request_validator.timestamp_lifetime) % 'Timestamp given is invalid, differ from '
+                                 'allowed by over %s seconds.'))
 
         # Provider specific validation of parameters, used to enforce
         # restrictions such as character set and length.
