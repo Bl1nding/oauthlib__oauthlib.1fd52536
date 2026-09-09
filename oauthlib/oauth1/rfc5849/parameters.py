@@ -40,10 +40,6 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
     """
     headers = headers or {}
-
-    # Protocol parameters SHALL be included in the "Authorization" header
-    # field as follows:
-    authorization_header_parameters_parts = []
     for oauth_parameter_name, value in oauth_params:
         # 1.  Parameter names and values are encoded per Parameter Encoding
         #     (`Section 3.6`_)
@@ -58,13 +54,6 @@ def prepare_headers(oauth_params, headers=None, realm=None):
         part = '{}="{}"'.format(escaped_name, escaped_value)
 
         authorization_header_parameters_parts.append(part)
-
-    # 3.  Parameters are separated by a "," character (ASCII code 44) and
-    #     OPTIONAL linear whitespace per `RFC2617`_.
-    #
-    # .. _`RFC2617`: https://tools.ietf.org/html/rfc2617
-    authorization_header_parameters = ', '.join(
-        authorization_header_parameters_parts)
 
     # 4.  The OPTIONAL "realm" parameter MAY be added and interpreted per
     #     `RFC2617 section 1.2`_.
