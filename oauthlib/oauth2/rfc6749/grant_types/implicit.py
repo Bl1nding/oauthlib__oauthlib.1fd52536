@@ -276,23 +276,6 @@ class ImplicitGrant(GrantTypeBase):
         page describing the issue is a good idea.
         """
 
-        # First check for fatal errors
-
-        # If the request fails due to a missing, invalid, or mismatching
-        # redirection URI, or if the client identifier is missing or invalid,
-        # the authorization server SHOULD inform the resource owner of the
-        # error and MUST NOT automatically redirect the user-agent to the
-        # invalid redirection URI.
-
-        # First check duplicate parameters
-        for param in ('client_id', 'response_type', 'redirect_uri', 'scope', 'state'):
-            try:
-                duplicate_params = request.duplicate_params
-            except ValueError:
-                raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)
-            if param in duplicate_params:
-                raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
-
         # REQUIRED. The client identifier as described in Section 2.2.
         # https://tools.ietf.org/html/rfc6749#section-2.2
         if not request.client_id:
