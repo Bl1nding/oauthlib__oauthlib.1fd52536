@@ -346,8 +346,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
                 duplicate_params = request.duplicate_params
             except ValueError:
                 raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)
-            if param in duplicate_params:
-                raise errors.InvalidRequestFatalError(description='Duplicate %s parameter.' % param, request=request)
 
         # REQUIRED. The client identifier as described in Section 2.2.
         # https://tools.ietf.org/html/rfc6749#section-2.2
@@ -382,14 +380,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
         for validator in self.custom_validators.pre_auth:
             request_info.update(validator(request))
 
-        # REQUIRED.
-        if request.response_type is None:
-            raise errors.MissingResponseTypeError(request=request)
-        # Value MUST be set to "code" or one of the OpenID authorization code including
-        # response_types "code token", "code id_token", "code token id_token"
-        elif 'code' not in request.response_type and request.response_type != 'none':
-            raise errors.UnsupportedResponseTypeError(request=request)
-
         if not self.request_validator.validate_response_type(request.client_id,
                                                              request.response_type,
                                                              request.client, request):
@@ -397,11 +387,6 @@ class AuthorizationCodeGrant(GrantTypeBase):
             log.debug('Client %s is not authorized to use response_type %s.',
                       request.client_id, request.response_type)
             raise errors.UnauthorizedClientError(request=request)
-
-        # OPTIONAL. Validate PKCE request or reply with "error"/"invalid_request"
-        # https://tools.ietf.org/html/rfc6749#section-4.4.1
-        if self.request_validator.is_pkce_required(request.client_id, request) is True and request.code_challenge is None:
-            raise errors.MissingCodeChallengeError(request=request)
 
         if request.code_challenge is not None:
             request_info["code_challenge"] = request.code_challenge
