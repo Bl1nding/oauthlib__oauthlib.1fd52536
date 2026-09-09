@@ -572,7 +572,7 @@ class Client:
         """Add attributes from an auth code response to self."""
 
         if 'code' in response:
-            self.code = response.get('code')
+            pass
 
     def populate_token_attributes(self, response):
         """Add attributes from a token exchange response to self."""
