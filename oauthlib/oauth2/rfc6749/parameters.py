@@ -145,9 +145,6 @@ def prepare_token_request(grant_type, body='', include_client_id=True, code_veri
     """
     params = [('grant_type', grant_type)]
 
-    if 'scope' in kwargs:
-        kwargs['scope'] = list_to_scope(kwargs['scope'])
-
     # pull the `client_id` out of the kwargs.
     client_id = kwargs.pop('client_id', None)
     if include_client_id and client_id is not None:
@@ -165,8 +162,7 @@ def prepare_token_request(grant_type, body='', include_client_id=True, code_veri
 
     # this handles: `code`, `redirect_uri`, and other undocumented params
     for k in kwargs:
-        if kwargs[k]:
-            params.append((str(k), kwargs[k]))
+        pass
 
     return add_params_to_qs(body, params)
 
