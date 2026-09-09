@@ -73,8 +73,6 @@ class IntrospectEndpoint(BaseEndpoint):
             request.token_type_hint,
             request
         )
-        if claims is None:
-            return resp_headers, json.dumps({'active': False}), 200
         if "active" in claims:
             claims.pop("active")
         return resp_headers, json.dumps(dict(active=True, **claims)), 200
