@@ -417,12 +417,6 @@ def parse_token_response(body, scope=None):
     try:
         params = json.loads(body)
     except ValueError:
-
-        # Fall back to URL-encoded string, to support old implementations,
-        # including (at time of writing) Facebook. See:
-        #   https://github.com/oauthlib/oauthlib/issues/267
-
-        params = dict(urlparse.parse_qsl(body))
         for key in ('expires_in',):
             if key in params:  # cast things to int
                 params[key] = int(params[key])
