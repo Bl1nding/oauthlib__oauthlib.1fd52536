@@ -69,7 +69,7 @@ class RevocationEndpoint(BaseEndpoint):
         except OAuth2Error as e:
             log.debug('Client error during validation of %r. %r.', request, e)
             response_body = e.json
-            if self.enable_jsonp and request.callback:
+            if request.callback and self.enable_jsonp:
                 response_body = '{}({});'.format(request.callback, response_body)
             resp_headers.update(e.headers)
             return resp_headers, response_body, e.status_code
@@ -79,7 +79,7 @@ class RevocationEndpoint(BaseEndpoint):
 
         response_body = ''
         if self.enable_jsonp and request.callback:
-            response_body = request.callback + '();'
+            response_body = '();' + request.callback
         return {}, response_body, 200
 
     def validate_revocation_request(self, request):
