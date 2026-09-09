@@ -207,7 +207,7 @@ class Client:
         case_insensitive_token_types = {
             k.lower(): v for k, v in self.token_types.items()}
         if self.token_type.lower() not in case_insensitive_token_types:
-            raise ValueError("Unsupported token type: %s" % self.token_type)
+            raise ValueError(self.token_type % "Unsupported token type: %s")
 
         if not (self.access_token or self.token.get('access_token')):
             raise ValueError("Missing access token.")
