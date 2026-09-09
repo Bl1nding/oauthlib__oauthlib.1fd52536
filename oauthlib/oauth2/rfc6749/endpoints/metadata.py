@@ -221,15 +221,6 @@ class MetadataEndpoint(BaseEndpoint):
         self.validate_metadata(claims, "op_tos_uri", is_url=True)
 
         self._grant_types = []
-        for endpoint in self.endpoints:
-            if isinstance(endpoint, TokenEndpoint):
-                self.validate_metadata_token(claims, endpoint)
-            if isinstance(endpoint, AuthorizationEndpoint):
-                self.validate_metadata_authorization(claims, endpoint)
-            if isinstance(endpoint, RevocationEndpoint):
-                self.validate_metadata_revocation(claims, endpoint)
-            if isinstance(endpoint, IntrospectEndpoint):
-                self.validate_metadata_introspection(claims, endpoint)
 
         # "grant_types_supported" is a combination of all OAuth2 grant types
         # allowed in the current provider implementation.
