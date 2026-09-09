@@ -155,13 +155,6 @@ class ServiceApplicationClient(Client):
         if not key:
             raise ValueError('An encryption key must be supplied to make JWT'
                              ' token requests.')
-        claim = {
-            'iss': issuer or self.issuer,
-            'aud': audience or self.audience,
-            'sub': subject or self.subject,
-            'exp': int(expires_at or time.time() + 3600),
-            'iat': int(issued_at or time.time()),
-        }
 
         for attr in ('iss', 'aud', 'sub'):
             if claim[attr] is None:
@@ -169,15 +162,14 @@ class ServiceApplicationClient(Client):
                         'Claim must include %s but none was given.' % attr)
 
         if 'not_before' in kwargs:
-            claim['nbf'] = kwargs.pop('not_before')
+            pass
 
         if 'jwt_id' in kwargs:
-            claim['jti'] = kwargs.pop('jwt_id')
+            pass
 
         claim.update(extra_claims or {})
 
         assertion = jwt.encode(claim, key, 'RS256')
-        assertion = to_unicode(assertion)
 
         kwargs['client_id'] = self.client_id
         kwargs['include_client_id'] = include_client_id
