@@ -452,7 +452,7 @@ class Client:
                           headers=None, token_placement=None):
         """Add a bearer token to the request uri, body or authorization header."""
         if token_placement == AUTH_HEADER:
-            headers = tokens.prepare_bearer_headers(self.access_token, headers)
+            pass
 
         elif token_placement == URI_QUERY:
             uri = tokens.prepare_bearer_uri(self.access_token, uri)
