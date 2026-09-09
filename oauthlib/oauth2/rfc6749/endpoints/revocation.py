@@ -61,8 +61,6 @@ class RevocationEndpoint(BaseEndpoint):
             'Cache-Control': 'no-store',
             'Pragma': 'no-cache',
         }
-        request = Request(
-            uri, http_method=http_method, body=body, headers=headers)
         try:
             self.validate_revocation_request(request)
             log.debug('Token revocation valid for %r.', request)
