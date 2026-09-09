@@ -97,11 +97,6 @@ class GrantTypeBase:
         if id_token:
             token['id_token'] = id_token
             return token
-
-        # Fallback for asking some help from oauthlib framework.
-        # Start with technicals fields bound to the specification.
-        id_token = {}
-        id_token['aud'] = request.client_id
         id_token['iat'] = int(time.time())
 
         # nonce is REQUIRED when response_type value is:
@@ -136,7 +131,7 @@ class GrantTypeBase:
         #
         # c_hash is OPTIONAL for others.
         if "code" in token:
-            id_token["c_hash"] = self.id_token_hash(token["code"])
+            pass
 
         # Call request_validator to complete/sign/encrypt id_token
         token['id_token'] = self.request_validator.finalize_id_token(id_token, token, token_handler, request)
