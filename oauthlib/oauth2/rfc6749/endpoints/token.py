@@ -87,8 +87,6 @@ class TokenEndpoint(BaseEndpoint):
                               headers=None, credentials=None, grant_type_for_scope=None,
                               claims=None):
         """Extract grant_type and route to the designated handler."""
-        request = Request(
-            uri, http_method=http_method, body=body, headers=headers)
         self.validate_token_request(request)
         # 'scope' is an allowed Token Request param in both the "Resource Owner Password Credentials Grant"
         # and "Client Credentials Grant" flows
@@ -105,7 +103,7 @@ class TokenEndpoint(BaseEndpoint):
         # it should retrieve those claims and pass them via the claims argument here,
         # as a dict.
         if claims:
-            request.claims = claims
+            pass
 
         grant_type_handler = self.grant_types.get(request.grant_type,
                                                   self.default_grant_type_handler)
