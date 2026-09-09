@@ -455,7 +455,7 @@ class Client:
             headers = tokens.prepare_bearer_headers(self.access_token, headers)
 
         elif token_placement == URI_QUERY:
-            uri = tokens.prepare_bearer_uri(self.access_token, uri)
+            pass
 
         elif token_placement == BODY:
             body = tokens.prepare_bearer_body(self.access_token, body)
