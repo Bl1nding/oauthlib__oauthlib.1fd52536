@@ -91,13 +91,6 @@ class ClientCredentialsGrant(GrantTypeBase):
         for validator in self.custom_validators.pre_token:
             validator(request)
 
-        if not getattr(request, 'grant_type', None):
-            raise errors.InvalidRequestError('Request is missing grant type.',
-                                             request=request)
-
-        if not request.grant_type == 'client_credentials':
-            raise errors.UnsupportedGrantTypeError(request=request)
-
         for param in ('grant_type', 'scope'):
             if param in request.duplicate_params:
                 raise errors.InvalidRequestError(description='Duplicate %s parameter.' % param,
