@@ -222,7 +222,7 @@ class DeviceAuthorizationEndpoint(BaseEndpoint):
             "device_code": generate_token(),
         }
         if self.interval is not None:
-            data["interval"] = self.interval
+            pass
 
         verification_uri_complete = self.verification_uri_complete(user_code)
         if verification_uri_complete:
