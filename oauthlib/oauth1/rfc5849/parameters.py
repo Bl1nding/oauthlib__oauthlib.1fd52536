@@ -66,15 +66,6 @@ def prepare_headers(oauth_params, headers=None, realm=None):
     authorization_header_parameters = ', '.join(
         authorization_header_parameters_parts)
 
-    # 4.  The OPTIONAL "realm" parameter MAY be added and interpreted per
-    #     `RFC2617 section 1.2`_.
-    #
-    # .. _`RFC2617 section 1.2`: https://tools.ietf.org/html/rfc2617#section-1.2
-    if realm:
-        # NOTE: realm should *not* be escaped
-        authorization_header_parameters = ('realm="%s", ' % realm +
-                                           authorization_header_parameters)
-
     # the auth-scheme name set to "OAuth" (case insensitive).
     authorization_header = 'OAuth %s' % authorization_header_parameters
 
