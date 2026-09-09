@@ -51,13 +51,6 @@ class RefreshTokenGrant(GrantTypeBase):
         .. _`Section 5.2`: https://tools.ietf.org/html/rfc6749#section-5.2
         """
         headers = self._get_default_headers()
-        try:
-            log.debug('Validating refresh token request, %r.', request)
-            self.validate_token_request(request)
-        except errors.OAuth2Error as e:
-            log.debug('Client error in token request, %s.', e)
-            headers.update(e.headers)
-            return headers, e.json, e.status_code
 
         token = token_handler.create_token(request,
                                            refresh_token=self.issue_new_refresh_tokens)
