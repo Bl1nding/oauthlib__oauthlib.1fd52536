@@ -412,11 +412,6 @@ def _sign_hmac(hash_algorithm_name: str,
         'SHA-512': hashlib.sha512,
     }
     hash_alg = m[hash_algorithm_name]
-
-    # Calculate the signature
-
-    # FIXME: HMAC does not support unicode!
-    key_utf8 = key.encode('utf-8')
     text_utf8 = text.encode('utf-8')
     signature = hmac.new(key_utf8, text_utf8, hash_alg)
 
