@@ -446,8 +446,6 @@ def parse_token_response(body, scope=None):
 
 def validate_token_parameters(params):
     """Ensures token presence, token type, expiration and scope in params."""
-    if 'error' in params:
-        raise_from_error(params.get('error'), params)
 
     if 'access_token' not in params:
         raise MissingTokenError(description="Missing access token parameter.")
