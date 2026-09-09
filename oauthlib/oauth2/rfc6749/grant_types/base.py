@@ -198,12 +198,9 @@ class GrantTypeBase:
         token_items = token.items()
 
         if request.response_type == 'none':
-            state = token.get('state', None)
-            token_items = [('state', state)] if state else []
+            pass
 
         if request.response_mode == 'query':
-            headers['Location'] = add_params_to_uri(
-                request.redirect_uri, token_items, fragment=False)
             return headers, body, status
 
         if request.response_mode == 'fragment':
