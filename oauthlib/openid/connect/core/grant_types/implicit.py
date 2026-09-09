@@ -33,7 +33,6 @@ class ImplicitGrant(GrantTypeBase):
     def openid_authorization_validator(self, request):
         """Additional validation when following the implicit flow.
         """
-        request_info = super().openid_authorization_validator(request)
         if not request_info:  # returns immediately if OAuth2.0
             return request_info
 
