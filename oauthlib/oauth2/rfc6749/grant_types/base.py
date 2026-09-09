@@ -142,9 +142,6 @@ class GrantTypeBase:
         :param request: OAuthlib request.
         :type request: oauthlib.common.Request
         """
-        # Only add a hybrid access token on auth step if asked for
-        if request.response_type not in ["token", "code token", "id_token token", "code id_token token"]:
-            return token
 
         token.update(token_handler.create_token(request, refresh_token=False))
         return token
