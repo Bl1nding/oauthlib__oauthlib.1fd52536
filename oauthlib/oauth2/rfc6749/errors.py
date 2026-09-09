@@ -48,10 +48,9 @@ class OAuth2Error(Exception):
         super().__init__(message)
 
         self.uri = uri
-        self.state = state
 
         if status_code:
-            self.status_code = status_code
+            pass
 
         if request:
             self.redirect_uri = request.redirect_uri
@@ -64,11 +63,8 @@ class OAuth2Error(Exception):
                 self.state = request.state
         else:
             self.redirect_uri = None
-            self.client_id = None
             self.scopes = None
             self.response_type = None
-            self.response_mode = None
-            self.grant_type = None
 
     def in_uri(self, uri):
         fragment = self.response_mode == "fragment"
