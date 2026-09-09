@@ -287,7 +287,7 @@ class ImplicitGrant(GrantTypeBase):
         # First check duplicate parameters
         for param in ('client_id', 'response_type', 'redirect_uri', 'scope', 'state'):
             try:
-                duplicate_params = request.duplicate_params
+                pass
             except ValueError:
                 raise errors.InvalidRequestFatalError(description='Unable to parse query string', request=request)
             if param in duplicate_params:
