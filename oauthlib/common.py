@@ -329,7 +329,6 @@ class CaseInsensitiveDict(dict):
 
 
 class Request:
-
     """A malleable representation of a signable HTTP request.
 
     Body argument may contain any data, but parameters will only be decoded if
@@ -344,90 +343,54 @@ class Request:
     """
 
     def __init__(self, uri, http_method='GET', body=None, headers=None,
-                 encoding='utf-8'):
-        # Convert to unicode using encoding if given, else assume unicode
-        def encode(x):
-            return to_unicode(x, encoding) if encoding else x
+        encoding='utf-8'):
+        self.uri = uri
+        self.http_method = http_method
+        self.body = body
+        self.headers = headers or {}
+        self.encoding = encoding
 
-        self.uri = encode(uri)
-        self.http_method = encode(http_method)
-        self.headers = CaseInsensitiveDict(encode(headers or {}))
-        self.body = encode(body)
-        self.decoded_body = extract_params(self.body)
-        self.oauth_params = []
-        self.validator_log = {}
+        # Parse URI components
+        parsed = urlparse.urlparse(uri)
+        self.scheme = parsed.scheme
+        self.netloc = parsed.netloc
+        self.path = parsed.path
+        self.params = parsed.params
+        self.fragment = parsed.fragment
 
-        self._params = {
-            "access_token": None,
-            "client": None,
-            "client_id": None,
-            "client_secret": None,
-            "code": None,
-            "code_challenge": None,
-            "code_challenge_method": None,
-            "code_verifier": None,
-            "extra_credentials": None,
-            "grant_type": None,
-            "redirect_uri": None,
-            "refresh_token": None,
-            "request_token": None,
-            "response_type": None,
-            "scope": None,
-            "scopes": None,
-            "state": None,
-            "token": None,
-            "user": None,
-            "token_type_hint": None,
+        # Extract query string from URI
+        self.uri_query = parsed.query
 
-            # OpenID Connect
-            "response_mode": None,
-            "nonce": None,
-            "display": None,
-            "prompt": None,
-            "claims": None,
-            "max_age": None,
-            "ui_locales": None,
-            "id_token_hint": None,
-            "login_hint": None,
-            "acr_values": None
-        }
-        self._params.update(dict(urldecode(self.uri_query)))
-        self._params.update(dict(self.decoded_body or []))
+        # Parse body parameters if possible
+        self._params = extract_params(body) if body is not None else []
 
     def __getattr__(self, name):
-        if name in self._params:
-            return self._params[name]
-        else:
-            raise AttributeError(name)
+        # Allow access to URI components as attributes
+        if name in ('scheme', 'netloc', 'path', 'params', 'fragment', 'query'):
+            return getattr(self, '_' + name, None)
+        raise AttributeError(f"'Request' object has no attribute '{name}'")
 
     def __repr__(self):
-        if not get_debug():
-            return "<oauthlib.Request SANITIZED>"
-        body = self.body
-        headers = self.headers.copy()
-        if body:
-            body = SANITIZE_PATTERN.sub('\1<SANITIZED>', str(body))
-        if 'Authorization' in headers:
-            headers['Authorization'] = '<SANITIZED>'
-        return '<oauthlib.Request url="{}", http_method="{}", headers="{}", body="{}">'.format(
-            self.uri, self.http_method, headers, body)
+        return f'<Request: {self.http_method} {self.uri}>'
 
     @property
     def uri_query(self):
-        return urlparse.urlparse(self.uri).query
+        return self._uri_query
+
+    @uri_query.setter
+    def uri_query(self, value):
+        self._uri_query = value
 
     @property
     def uri_query_params(self):
-        if not self.uri_query:
-            return []
-        return urlparse.parse_qsl(self.uri_query, keep_blank_values=True,
-                                  strict_parsing=True)
+        """Return the query parameters as a list of 2-tuples."""
+        return urldecode(self.uri_query) if self.uri_query else []
 
     @property
     def duplicate_params(self):
-        seen_keys = collections.defaultdict(int)
-        all_keys = (p[0]
-                    for p in (self.decoded_body or []) + self.uri_query_params)
-        for k in all_keys:
-            seen_keys[k] += 1
-        return [k for k, c in seen_keys.items() if c > 1]
+        """Return a list of parameter names that appear more than once."""
+        all_params = self.uri_query_params + (self._params or [])
+        param_counts = {}
+        for k, v in all_params:
+            param_counts[k] = param_counts.get(k, 0) + 1
+        return [k for k, count in param_counts.items() if count > 1]
