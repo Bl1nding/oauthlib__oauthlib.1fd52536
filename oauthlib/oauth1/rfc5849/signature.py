@@ -683,58 +683,6 @@ def _verify_rsa(hash_algorithm_name: str,
         .. _`RFC2616 Sec 5.2`: https://tools.ietf.org/html/rfc2616#section-5.2
     """
 
-    try:
-        # Calculate the *signature base string* of the actual received request
-
-        norm_params = normalize_parameters(request.params)
-        bs_uri = base_string_uri(request.uri)
-        sig_base_str = signature_base_string(
-            request.http_method, bs_uri, norm_params)
-
-        # Obtain the signature that was received in the request
-
-        sig = binascii.a2b_base64(request.signature.encode('ascii'))
-
-        # Get the implementation of RSA-with-hash algorithm to use
-
-        alg = _get_jwt_rsa_algorithm(hash_algorithm_name)
-
-        # Verify the received signature was produced by the private key
-        # corresponding to the `rsa_public_key`, signing exact same
-        # *signature base string*.
-        #
-        #     RSASSA-PKCS1-V1_5-VERIFY ((n, e), M, S)
-
-        key = _prepare_key_plus(alg, rsa_public_key)
-
-        # The signature base string only contain printable US-ASCII characters.
-        # The ``encode`` method with the default "strict" error handling will
-        # raise a ``UnicodeError`` if it can't encode the value. So using
-        # "ascii" will always work.
-
-        verify_ok = alg.verify(sig_base_str.encode('ascii'), key, sig)
-
-        if not verify_ok:
-            log.debug('Verify failed: RSA with ' + alg.hash_alg.name +
-                      ': signature base string=%s' + sig_base_str)
-        return verify_ok
-
-    except UnicodeError:
-        # A properly encoded signature will only contain printable US-ASCII
-        # characters. The ``encode`` method with the default "strict" error
-        # handling will raise a ``UnicodeError`` if it can't decode the value.
-        # So using "ascii" will work with all valid signatures. But an
-        # incorrectly or maliciously produced signature could contain other
-        # bytes.
-        #
-        # This implementation treats that situation as equivalent to the
-        # signature verification having failed.
-        #
-        # Note: simply changing the encode to use 'utf-8' will not remove this
-        # case, since an incorrect or malicious request can contain bytes which
-        # are invalid as UTF-8.
-        return False
-
 
 # ==== RSA-SHA1 ==================================================
 
